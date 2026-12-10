@@ -1,0 +1,1155 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Guía de estudio · Defensa del Sistema Web de Gestión de Parqueadero</title>
+<style>
+:root{--azul:#0f6cbd;--azul-osc:#0b4f8a;--texto:#161616;--sec:#505050;--borde:#e0e0e0;--fondo:#ffffff;--gris:#f5f5f5;
+--front:#e6eef9;--front-b:#7c9ccf;--seg:#0f1b33;--app:#fdf4e3;--app-b:#d9b26a;--dom:#f5b700;--db:#e8eaed;--db-b:#9ca3af;--ok:#107c10;--err:#c50f1f;--warn:#8a5300}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;font-family:"Segoe UI",SegoeUI,"Helvetica Neue",Arial,sans-serif;color:var(--texto);background:var(--fondo);font-size:16px;line-height:1.6}
+code,pre{font-variant-ligatures:none;font-feature-settings:"liga" 0,"calt" 0}
+code{font-family:"Cascadia Code",Consolas,"Courier New",monospace;font-size:.88em;background:#f2f2f2;padding:1px 5px;border-radius:3px}
+a{color:var(--azul)}
+.topbar{position:sticky;top:0;z-index:20;height:54px;background:#fff;border-bottom:1px solid var(--borde);display:flex;align-items:center;gap:18px;padding:0 24px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:600;font-size:17px;color:var(--texto);text-decoration:none}
+.logo{width:26px;height:26px;display:grid;grid-template-columns:1fr 1fr;gap:2px}
+.logo i{display:block}.logo i:nth-child(1){background:#f25022}.logo i:nth-child(2){background:#7fba00}.logo i:nth-child(3){background:#00a4ef}.logo i:nth-child(4){background:#ffb900}
+.topbar .sep{color:#c8c8c8}.topbar .sub{color:var(--sec);font-size:15px}
+.search{margin-left:auto;position:relative}
+.search input{width:280px;padding:7px 12px 7px 32px;border:1px solid #8a8a8a;border-radius:4px;font:inherit;font-size:14px}
+.search svg{position:absolute;left:10px;top:9px}
+.layout{display:grid;grid-template-columns:290px minmax(0,1fr) 250px;max-width:1500px;margin:0 auto}
+.sidebar{position:sticky;top:54px;height:calc(100vh - 54px);overflow:auto;border-right:1px solid var(--borde);padding:20px 10px 40px 20px}
+.sidebar h2{font-size:13px;text-transform:uppercase;letter-spacing:.06em;color:var(--sec);margin:4px 8px 12px}
+.progress{margin:0 8px 16px;font-size:13px;color:var(--sec)}
+.bar{height:6px;background:#e8e8e8;border-radius:3px;margin-top:6px;overflow:hidden}.bar i{display:block;height:100%;background:var(--ok);width:0;transition:width .3s}
+.toc{list-style:none;margin:0;padding:0}
+.toc a{display:flex;gap:10px;align-items:flex-start;padding:7px 8px;border-radius:4px;color:var(--texto);text-decoration:none;font-size:14px;line-height:1.35;border-left:3px solid transparent}
+.toc a:hover{background:var(--gris)}
+.toc a.on{background:#ebf3fc;border-left-color:var(--azul);font-weight:600}
+.toc .n{flex:0 0 24px;height:24px;border-radius:50%;background:#f0f0f0;display:grid;place-items:center;font-size:12px;font-weight:600;color:var(--sec)}
+.toc a.done .n{background:var(--ok);color:#fff}
+.toc .hidden{display:none}
+main{padding:28px 48px 80px;min-width:0}
+.breadcrumb{font-size:14px;color:var(--sec);margin-bottom:6px}.breadcrumb a{text-decoration:none}
+h1{font-size:34px;line-height:1.25;margin:4px 0 10px;font-weight:600}
+.lead{font-size:18px;color:#333;max-width:820px}
+.meta{display:flex;flex-wrap:wrap;gap:16px;font-size:14px;color:var(--sec);margin:10px 0 24px}
+.howto{border:1px solid var(--borde);border-radius:6px;padding:16px 20px;background:var(--gris);max-width:860px}
+.howto h2{font-size:18px;margin:0 0 8px}
+.legend{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.legend span{font-size:12.5px;padding:3px 9px;border-radius:12px;border:1px solid}
+section.mod{border-top:1px solid var(--borde);margin-top:44px;padding-top:28px;max-width:900px}
+.eyebrow{font-size:13px;text-transform:uppercase;letter-spacing:.06em;color:var(--azul);font-weight:600}
+section.mod>h2{font-size:28px;line-height:1.25;margin:4px 0 6px;font-weight:600}
+.mmeta{font-size:14px;color:var(--sec);display:flex;flex-wrap:wrap;gap:6px 18px;margin-bottom:18px}
+.mmeta code{font-size:12.5px}
+h3{font-size:21px;margin:32px 0 10px;font-weight:600}
+p{margin:10px 0}
+.objectives{border:1px solid #c7dcf2;background:#f4f9fe;border-radius:6px;padding:14px 20px;margin:8px 0 18px}
+.objectives .obj-title{font-weight:600;margin:0 0 4px}.objectives p{margin:4px 0}.objectives ul{margin:6px 0 0;padding-left:22px}
+.alert{border-left:4px solid;border-radius:4px;padding:12px 16px;margin:18px 0;background:#f8f8f8}
+.alert .alert-title{font-weight:600;margin:0 0 4px;display:flex;align-items:center;gap:8px}
+.alert.note{border-color:#0f6cbd;background:#eff6fc}.alert.note .alert-title{color:#0f6cbd}
+.alert.tip{border-color:#107c10;background:#f1faf1}.alert.tip .alert-title{color:#107c10}
+.alert.important{border-color:#8661c5;background:#f5f1fb}.alert.important .alert-title{color:#6b46b5}
+.alert.warning{border-color:#c19c00;background:#fff9e5}.alert.warning .alert-title{color:#8a5300}
+.alert.defensa{border-color:#d83b01;background:#fdf3ee}.alert.defensa .alert-title{color:#b3360a}
+.alert .alert-title::before{content:"";width:16px;height:16px;border-radius:50%;background:currentColor;opacity:.85;-webkit-mask:radial-gradient(circle at 50% 50%,#000 38%,transparent 40%),linear-gradient(#000,#000);}
+.code{border:1px solid #d6d6d6;border-radius:6px;margin:14px 0;overflow:hidden;background:#fafafa}
+.code-head{display:flex;align-items:center;gap:10px;padding:6px 12px;background:#f0f0f0;border-bottom:1px solid #d6d6d6;font-size:13px}
+.code-head .lang{font-weight:600}.code-head .file{color:var(--sec);font-family:Consolas,monospace;font-size:12.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.code-head .copy{margin-left:auto;border:1px solid #c8c8c8;background:#fff;border-radius:4px;padding:2px 10px;font:inherit;font-size:12.5px;cursor:pointer}
+.code-head .copy:hover{background:#eaeaea}
+.code pre{margin:0;padding:14px 16px;overflow:auto;font-size:13.5px;line-height:1.55;background:#fff}
+.code pre code{background:none;padding:0;font-size:inherit}
+.code-note{font-size:13.5px;color:var(--sec);padding:8px 14px;border-top:1px solid #e6e6e6;background:#fafafa}
+.k{color:#0000ff}.s{color:#a31515}.c{color:#008000;font-style:italic}.a{color:#795e26}.n{color:#098658}.t{color:#267f99}
+.table-wrap{overflow:auto;margin:14px 0}
+table{border-collapse:collapse;width:100%;font-size:14.5px}
+th{text-align:left;background:#f3f3f3;font-weight:600;border-bottom:2px solid #d0d0d0;padding:9px 12px}
+td{border-bottom:1px solid var(--borde);padding:9px 12px;vertical-align:top}
+tr:hover td{background:#fafcff}
+table.compact{max-width:560px}
+.pill{display:inline-block;min-width:38px;text-align:center;font-weight:600;font-size:12.5px;padding:1px 8px;border-radius:10px}
+.pill.g{background:#dff6dd;color:#0e700e}.pill.o{background:#fff4ce;color:#8a5300}.pill.r{background:#fde7e9;color:#a80000}
+.flow{margin:18px 0;padding:14px;border:1px solid var(--borde);border-radius:6px;background:#fcfcfc}
+.flow-title{font-size:13.5px;color:var(--sec);margin:0 0 10px;font-weight:600}
+.flow-row{display:flex;flex-wrap:wrap;align-items:stretch;gap:6px}
+.flow-node{flex:1 1 auto;min-width:140px;max-width:250px;border-radius:6px;padding:8px 10px 9px;border:1px solid;display:flex;flex-direction:column;gap:1px;position:relative;font-size:13px}
+.flow-node strong{font-family:Consolas,monospace;font-size:12.5px;white-space:nowrap}
+.flow-layer{font-size:10.5px;text-transform:uppercase;letter-spacing:.05em;opacity:.8;font-weight:600}
+.flow-det{font-size:12.5px;opacity:.9}
+.flow-num{position:absolute;top:-8px;right:-6px;width:20px;height:20px;border-radius:50%;background:#fff;border:1px solid #999;font-size:11px;display:grid;place-items:center;color:#333;font-weight:600}
+.flow-arrow{display:flex;align-items:center;color:#9a7b2e;font-size:18px;font-weight:700}
+.front{background:var(--front);border-color:var(--front-b)}
+.seg,.in{background:var(--seg);border-color:var(--seg);color:#fff}
+.pin,.pout,.app{background:var(--app);border-color:var(--app-b)}
+.dom{background:var(--dom);border-color:#b98900}
+.out,.db{background:var(--db);border-color:var(--db-b)}
+.resp{background:#e9f7ee;border-color:#16a34a}
+.err{background:#fdecec;border-color:#dc2626}
+.seq{display:flex;flex-direction:column;gap:6px}
+.seq-row{display:flex;gap:12px;align-items:center;font-size:14px}
+.seq-a{flex:0 0 190px;padding:5px 10px;border-radius:4px;border:1px solid;font-weight:600;font-size:13px}
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.two-col .code{margin:8px 0}
+.states{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:8px;margin:18px 0;padding:16px;border:1px solid var(--borde);border-radius:6px}
+.states figcaption{flex-basis:100%;font-size:13.5px;color:var(--sec);margin-top:6px}
+.st{border-radius:8px;padding:10px 14px;flex:1 1 150px;max-width:210px;display:flex;flex-direction:column;color:#fff}
+.st span{font-size:13px;opacity:.95}
+.st.active{background:#2563eb}.st.pending{background:#f5b700;color:#0f1b33}.st.done{background:#16a34a}
+.st-arrow{flex:0 0 auto;display:flex;flex-direction:column;align-items:center;font-size:22px;color:#555}
+.st-arrow span{font-size:12px;font-family:Consolas,monospace}
+.hexfig{margin:16px 0;border:1px solid var(--borde);border-radius:6px;padding:10px;background:#fff}
+.hexfig svg{width:100%;height:auto}
+.hexfig figcaption{font-size:13.5px;color:var(--sec);padding:0 8px 4px}
+.h-t1{font:700 18px "Segoe UI",Arial;fill:#0f1b33}.h-t2{font:12px "Segoe UI",Arial;fill:#333}.h-t3{font:700 14px "Segoe UI",Arial;fill:#0b4f8a;letter-spacing:.08em}
+.h-t4{font:700 13px "Segoe UI",Arial;fill:#0f1b33}.h-w{font:700 13px "Segoe UI",Arial;fill:#fff}.h-w2{font:11.5px "Segoe UI",Arial;fill:#d6dde8}
+.quiz{margin-top:30px;border:1px solid var(--borde);border-radius:6px;padding:6px 18px 12px;background:#fbfbfb}
+.quiz h3{font-size:18px;margin:12px 0 8px}
+details.q{border-bottom:1px solid var(--borde);padding:8px 0}
+details.q:last-child{border-bottom:0}
+details.q summary{cursor:pointer;font-weight:600;list-style:none;display:flex;gap:10px}
+details.q summary::before{content:"\25B8";color:var(--azul);transition:transform .2s}
+details.q[open] summary::before{transform:rotate(90deg)}
+details.q .a{padding:8px 0 4px 22px;color:#2b2b2b}
+.faq details.q{padding:10px 0}
+.complete{margin-top:22px;display:flex;align-items:center;gap:14px}
+.complete button{background:var(--azul);color:#fff;border:0;border-radius:4px;padding:8px 18px;font:inherit;font-size:14.5px;font-weight:600;cursor:pointer}
+.complete button.done{background:var(--ok)}
+.next{margin-left:auto;font-size:14.5px;text-decoration:none;font-weight:600}
+.rail{position:sticky;top:54px;height:calc(100vh - 54px);overflow:auto;padding:28px 18px 40px 8px}
+.rail h2{font-size:14px;margin:0 0 10px;font-weight:600}
+.rail ul{list-style:none;margin:0;padding:0;border-left:2px solid var(--borde)}
+.rail a{display:block;padding:5px 12px;font-size:13.5px;color:var(--sec);text-decoration:none;margin-left:-2px;border-left:2px solid transparent;line-height:1.35}
+.rail a.on{color:var(--azul);border-left-color:var(--azul);font-weight:600}
+.rail .print{margin-top:22px;font-size:13.5px}
+.empty{display:none;color:var(--sec);font-size:14px;padding:8px}
+@media (max-width:1200px){.layout{grid-template-columns:260px minmax(0,1fr)}.rail{display:none}}
+@media (max-width:820px){.layout{display:block}.sidebar{position:static;height:auto;border-right:0;border-bottom:1px solid var(--borde)}main{padding:20px}.two-col{grid-template-columns:1fr}.search input{width:160px}.seq-a{flex-basis:130px}}
+@media print{.topbar,.sidebar,.rail,.complete,.code-head .copy{display:none}.layout{display:block}main{padding:0}details.q{page-break-inside:avoid}details.q .a{display:block}section.mod{page-break-before:always}}
+</style>
+</head>
+<body id="top">
+<header class="topbar">
+  <a class="brand" href="#top"><span class="logo"><i></i><i></i><i></i><i></i></span>Parqueadero Learn</a>
+  <span class="sep">|</span><span class="sub">Guía de estudio para la defensa</span>
+  <label class="search"><svg width="14" height="14" viewBox="0 0 16 16"><circle cx="6.5" cy="6.5" r="5" stroke="#555" stroke-width="1.6" fill="none"/><path d="M10.5 10.5 15 15" stroke="#555" stroke-width="1.6"/></svg>
+  <input id="buscar" type="search" placeholder="Filtrar módulos (ej. JWT, puerto, 409)"></label>
+</header>
+<div class="layout">
+<nav class="sidebar" aria-label="Módulos">
+  <h2>Ruta de aprendizaje</h2>
+  <div class="progress"><span class="pct"></span><div class="bar"><i></i></div></div>
+  <ul class="toc"><li><a href="#m0"><span class="n">0</span><span>Introducción: el mapa completo de una petición</span></a></li><li><a href="#m1"><span class="n">1</span><span>Arranque de Angular: configuración, rutas y guards</span></a></li><li><a href="#m2"><span class="n">2</span><span>Iniciar sesión: de dónde sale el token JWT</span></a></li><li><a href="#m3"><span class="n">3</span><span>El componente: validar el formulario e iniciar la petición</span></a></li><li><a href="#m4"><span class="n">4</span><span>El servicio Angular: crear el Observable hacia el endpoint</span></a></li><li><a href="#m5"><span class="n">5</span><span>Interceptores: el token sale y los errores vuelven</span></a></li><li><a href="#m6"><span class="n">6</span><span>Llegada al backend: CORS, JWTFilter y reglas por rol</span></a></li><li><a href="#m7"><span class="n">7</span><span>El controlador REST y el DTO validado</span></a></li><li><a href="#m8"><span class="n">8</span><span>Puerto de entrada y servicio: las reglas del caso de uso</span></a></li><li><a href="#m9"><span class="n">9</span><span>El dominio: la estancia y su máquina de estados</span></a></li><li><a href="#m10"><span class="n">10</span><span>Puerto de salida, adaptador y mapper</span></a></li><li><a href="#m11"><span class="n">11</span><span>Persistencia: entidad JPA, repositorio y bloqueo del puesto</span></a></li><li><a href="#m12"><span class="n">12</span><span>El viaje de vuelta: de la base de datos a la pantalla</span></a></li><li><a href="#m13"><span class="n">13</span><span>Cuando algo falla: de la excepción al mensaje en pantalla</span></a></li><li><a href="#m14"><span class="n">14</span><span>Cobro, pago y salida: el resto del ciclo</span></a></li><li><a href="#m15"><span class="n">15</span><span>Repaso final: tabla resumen, pruebas y preguntas de defensa</span></a></li></ul>
+  <p class="empty">Ningún módulo contiene ese texto.</p>
+</nav>
+<main>
+  <div class="breadcrumb"><a href="#top">Proyecto final</a> / Aplicaciones Distribuidas / Guía de estudio</div>
+  <h1>Sistema Web de Gestión de Parqueadero: recorrido de una petición por la arquitectura hexagonal</h1>
+  <p class="lead">Guía para preparar la defensa. Sigue una petición real desde la pantalla de Angular hasta la base de datos y de vuelta, módulo por módulo, con el código del proyecto, tablas de referencia, diagramas de flujo y preguntas de repaso.</p>
+  <div class="meta"><span>&#128218; 16 módulos</span><span>&#9201; 196 min aprox.</span><span>Frontend: Angular 22 · Backend: Spring Boot 4.1 (Java 25) · MySQL / PostgreSQL</span></div>
+  <div class="howto"><h2>Cómo usar esta guía</h2>
+  <p>Lee los módulos en orden: cada uno es un paso de la petición y termina donde empieza el siguiente. Al final de cada módulo hay preguntas de repaso con la respuesta oculta y un botón para marcar tu avance (se guarda en este navegador). Los recuadros <strong>«Pregunta probable en la defensa»</strong> señalan lo que más suelen preguntar.</p>
+  <p style="margin-bottom:4px">Los colores de los diagramas indican la capa:</p><div class="legend"><span class="front">Angular</span><span class="seg">Seguridad</span><span class="in">Adaptador de entrada</span><span class="pin">Puerto de entrada</span><span class="app">Aplicación</span><span class="dom">Dominio</span><span class="pout">Puerto de salida</span><span class="out">Adaptador de salida</span><span class="db">Base de datos</span><span class="resp">Respuesta</span><span class="err">Error</span></div></div>
+  <section class="mod" id="m0">
+<div class="eyebrow">Módulo 0 · Panorama</div>
+<h2>Introducción: el mapa completo de una petición</h2>
+<div class="mmeta"><span>&#9201; 10 min</span></div>
+
+<div class="objectives"><p class="obj-title">Objetivos de aprendizaje</p><p>Al terminar este módulo podrás:</p><ul><li>Explicar qué es la arquitectura hexagonal (puertos y adaptadores) con ejemplos del proyecto.</li><li>Ubicar cada carpeta del frontend y del backend en el recorrido de una petición.</li><li>Nombrar los 15 pasos que sigue la petición que usaremos como hilo conductor.</li></ul></div>
+<h3 id="m0-hilo">La petición que vamos a seguir</h3>
+<p>Toda la guía sigue <strong>una sola petición real</strong> de principio a fin: <em>el operador registra el ingreso del vehículo <code>PBA-1234</code></em>. Es la mejor para estudiar porque atraviesa todas las capas: Angular, seguridad, controlador, puerto de entrada, servicio, dominio, puerto de salida, adaptador, base de datos y la respuesta de vuelta. Después se repasan el login (de dónde sale el token), los errores y el ciclo de cobro, pago y salida.</p>
+<div class="code"><div class="code-head"><span class="lang">HTTP</span><span class="file">Petición HTTP que viaja del navegador al backend</span><button class="copy" type="button">Copiar</button></div><pre><code class="lang-http">POST http://localhost:8080/api/v1/stays
+Authorization: Bearer eyJhbGciOiJIUzI1NiJ9...
+Content-Type: application/json
+
+{ &quot;plate&quot;: &quot;PBA-1234&quot;, &quot;vehicleType&quot;: &quot;CAR&quot; }</code></pre></div>
+<h3 id="m0-hex">¿Qué es la arquitectura hexagonal?</h3>
+<p>También se llama <strong>puertos y adaptadores</strong>. La idea es que el <strong>núcleo</strong> (las reglas del negocio) no dependa de ninguna tecnología. Todo lo técnico (HTTP, JSON, JPA, la base de datos) queda afuera, en adaptadores que se conectan al núcleo a través de interfaces llamadas puertos.</p>
+
+<figure class="hexfig">
+<svg viewBox="0 0 760 430" role="img" aria-label="Diagrama de la arquitectura hexagonal del backend">
+  <polygon points="380,18 690,108 690,322 380,412 70,322 70,108" fill="#f3f6fb" stroke="#8aa4c8" stroke-width="2"/>
+  <polygon points="380,88 585,148 585,282 380,342 175,282 175,148" fill="#fff6dc" stroke="#d9a520" stroke-width="2"/>
+  <polygon points="380,150 480,180 480,250 380,280 280,250 280,180" fill="#f5b700" stroke="#b98900" stroke-width="2"/>
+  <text x="380" y="208" text-anchor="middle" class="h-t1">DOMINIO</text>
+  <text x="380" y="228" text-anchor="middle" class="h-t2">Estancia · Puesto · Tarifa</text>
+  <text x="380" y="245" text-anchor="middle" class="h-t2">Cotizacion · Excepciones</text>
+  <text x="380" y="120" text-anchor="middle" class="h-t3">APLICACIÓN</text>
+  <text x="380" y="138" text-anchor="middle" class="h-t2">EstanciaService · PagoSalidaService · CotizacionService</text>
+  <text x="380" y="48" text-anchor="middle" class="h-t3">INFRAESTRUCTURA</text>
+  <rect x="150" y="190" width="96" height="50" rx="8" fill="#e6eef9" stroke="#2563eb"/>
+  <text x="198" y="211" text-anchor="middle" class="h-t4">Puerto IN</text>
+  <text x="198" y="228" text-anchor="middle" class="h-t2">EstanciaIn</text>
+  <rect x="514" y="190" width="96" height="50" rx="8" fill="#e6eef9" stroke="#2563eb"/>
+  <text x="562" y="211" text-anchor="middle" class="h-t4">Puerto OUT</text>
+  <text x="562" y="228" text-anchor="middle" class="h-t2">EstanciaOut</text>
+  <rect x="6" y="182" width="120" height="66" rx="8" fill="#0f1b33"/>
+  <text x="66" y="206" text-anchor="middle" class="h-w">Adaptador IN</text>
+  <text x="66" y="222" text-anchor="middle" class="h-w2">EstanciaController</text>
+  <text x="66" y="237" text-anchor="middle" class="h-w2">(REST · JSON)</text>
+  <rect x="634" y="182" width="120" height="66" rx="8" fill="#0f1b33"/>
+  <text x="694" y="206" text-anchor="middle" class="h-w">Adaptador OUT</text>
+  <text x="694" y="222" text-anchor="middle" class="h-w2">EstanciaAdapter</text>
+  <text x="694" y="237" text-anchor="middle" class="h-w2">(JPA · MySQL/PG)</text>
+  <line x1="126" y1="215" x2="150" y2="215" stroke="#0f1b33" stroke-width="2" marker-end="url(#fl)"/>
+  <line x1="246" y1="215" x2="280" y2="215" stroke="#0f1b33" stroke-width="2" marker-end="url(#fl)"/>
+  <line x1="480" y1="215" x2="514" y2="215" stroke="#0f1b33" stroke-width="2" marker-end="url(#fl)"/>
+  <line x1="634" y1="215" x2="610" y2="215" stroke="#0f1b33" stroke-width="2" marker-end="url(#fl)"/>
+  <defs><marker id="fl" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#0f1b33"/></marker></defs>
+  <text x="380" y="380" text-anchor="middle" class="h-t2">Las flechas de dependencia siempre apuntan hacia el centro: el dominio no conoce a Spring, a JPA ni a HTTP.</text>
+</svg>
+<figcaption>Figura 1. Arquitectura hexagonal del backend. El adaptador de salida <em>implementa</em> el puerto de salida; por eso su flecha apunta hacia adentro.</figcaption>
+</figure>
+<div class="table-wrap"><table class=""><thead><tr><th>Concepto</th><th>Qué es</th><th>En el proyecto</th></tr></thead><tbody><tr><td><strong>Dominio</strong></td><td>Clases del negocio y sus reglas. Java puro, sin anotaciones de Spring.</td><td><code>domain/model</code>: <code>Estancia</code>, <code>Puesto</code>, <code>Cotizacion</code>; <code>domain/exception</code></td></tr><tr><td><strong>Puerto de entrada</strong></td><td>Interfaz con los <em>casos de uso</em> que el sistema ofrece.</td><td><code>application/ports/in/EstanciaIn</code></td></tr><tr><td><strong>Servicio de aplicación</strong></td><td>Implementa el puerto de entrada y coordina el caso de uso.</td><td><code>application/services/EstanciaService</code></td></tr><tr><td><strong>Puerto de salida</strong></td><td>Interfaz con lo que el caso de uso <em>necesita</em> de afuera (guardar, buscar).</td><td><code>application/ports/out/EstanciaOut</code></td></tr><tr><td><strong>Adaptador de entrada</strong></td><td>Traduce el mundo exterior (HTTP/JSON) a llamadas al puerto de entrada.</td><td><code>infrastructure/controllers/EstanciaController</code></td></tr><tr><td><strong>Adaptador de salida</strong></td><td>Implementa el puerto de salida con una tecnología concreta (JPA).</td><td><code>infrastructure/adapters/EstanciaAdapter</code></td></tr></tbody></table></div>
+<div class="alert important"><p class="alert-title">Importante</p><div>La regla de oro: <strong>las dependencias apuntan hacia el dominio</strong>. El controlador conoce a <code>EstanciaIn</code>; el servicio conoce a <code>EstanciaOut</code>; pero el servicio <em>no</em> conoce a <code>EstanciaAdapter</code> ni a JPA. Spring inyecta la implementación en tiempo de ejecución. Por eso pudimos pasar de MySQL a PostgreSQL sin tocar el dominio ni los servicios.</div></div>
+<h3 id="m0-mapa">Mapa de carpetas</h3>
+<div class="table-wrap"><table class=""><thead><tr><th>Proyecto</th><th>Carpeta</th><th>Papel en la petición</th></tr></thead><tbody><tr><td>Frontend</td><td><code>src/app/components</code></td><td>Componentes: controlador + vista (patrón MVC)</td></tr><tr><td>Frontend</td><td><code>src/app/services</code></td><td>Crean los <code>Observable</code> HTTP hacia cada endpoint</td></tr><tr><td>Frontend</td><td><code>src/app/core</code></td><td>Guards (rutas) e interceptores (token y errores)</td></tr><tr><td>Frontend</td><td><code>src/app/models</code></td><td>Interfaces TypeScript: el <em>modelo</em> del MVC</td></tr><tr><td>Backend</td><td><code>infrastructure/config</code>, <code>security</code></td><td>CORS, reglas por rol, filtro JWT</td></tr><tr><td>Backend</td><td><code>infrastructure/controllers</code> + <code>dtos</code></td><td>Adaptadores de entrada REST y sus DTO</td></tr><tr><td>Backend</td><td><code>application/ports</code> + <code>services</code></td><td>Puertos y casos de uso</td></tr><tr><td>Backend</td><td><code>domain</code></td><td>Modelo y reglas del negocio</td></tr><tr><td>Backend</td><td><code>infrastructure/adapters</code>, <code>mappers</code>, <code>entities</code>, <code>repositories</code></td><td>Persistencia con JPA</td></tr></tbody></table></div>
+<h3 id="m0-ruta">La ruta completa en un vistazo</h3>
+<figure class="flow"><p class="flow-title">Figura 2. Recorrido del registro de un ingreso (los colores se repiten en toda la guía)</p><div class="flow-row"><div class="flow-node front"><span class="flow-num">1</span><span class="flow-layer">Angular</span><strong>IngresoComponent</strong><span class="flow-det">valida y llama al servicio</span></div><div class="flow-arrow" aria-hidden="true">&#8594;</div><div class="flow-node front"><span class="flow-num">2</span><span class="flow-layer">Angular</span><strong>EstanciaServices</strong><span class="flow-det">POST /stays (Observable)</span></div><div class="flow-arrow" aria-hidden="true">&#8594;</div><div class="flow-node front"><span class="flow-num">3</span><span class="flow-layer">Angular</span><strong>jwtInterceptor</strong><span class="flow-det">agrega Bearer token</span></div><div class="flow-arrow" aria-hidden="true">&#8594;</div><div class="flow-node seg"><span class="flow-num">4</span><span class="flow-layer">Seguridad</span><strong>JWTFilter + SecurityConfig</strong><span class="flow-det">token válido y rol OPERATOR</span></div><div class="flow-arrow" aria-hidden="true">&#8594;</div><div class="flow-node in"><span class="flow-num">5</span><span class="flow-layer">Adaptador de entrada</span><strong>EstanciaController</strong><span class="flow-det">@Valid IngresoRequest</span></div><div class="flow-arrow" aria-hidden="true">&#8594;</div><div class="flow-node pin"><span class="flow-num">6</span><span class="flow-layer">Puerto de entrada</span><strong>EstanciaIn</strong><span class="flow-det">registrarIngreso(...)</span></div><div class="flow-arrow" aria-hidden="true">&#8594;</div><div class="flow-node app"><span class="flow-num">7</span><span class="flow-layer">Aplicación</span><strong>EstanciaService</strong><span class="flow-det">reglas + @Transactional</span></div><div class="flow-arrow" aria-hidden="true">&#8594;</div><div class="flow-node dom"><span class="flow-num">8</span><span class="flow-layer">Dominio</span><strong>Estancia.nueva()</strong><span class="flow-det">estado ACTIVE</span></div><div class="flow-arrow" aria-hidden="true">&#8594;</div><div class="flow-node pout"><span class="flow-num">9</span><span class="flow-layer">Puerto de salida</span><strong>EstanciaOut</strong><span class="flow-det">guardar(estancia)</span></div><div class="flow-arrow" aria-hidden="true">&#8594;</div><div class="flow-node out"><span class="flow-num">10</span><span class="flow-layer">Adaptador de salida</span><strong>EstanciaAdapter + Mapper</strong><span class="flow-det">dominio → entity</span></div><div class="flow-arrow" aria-hidden="true">&#8594;</div><div class="flow-node db"><span class="flow-num">11</span><span class="flow-layer">Base de datos</span><strong>EstanciaRepository</strong><span class="flow-det">INSERT parking_stays</span></div><div class="flow-arrow" aria-hidden="true">&#8594;</div><div class="flow-node resp"><span class="flow-num">12</span><span class="flow-layer">Respuesta</span><strong>201 Created</strong><span class="flow-det">IngresoResponse → pantalla</span></div></div></figure>
+<div class="quiz"><h3 class="no-toc">Comprueba tus conocimientos</h3><details class="q"><summary>¿Por qué el servicio depende de <code>EstanciaOut</code> y no de <code>EstanciaAdapter</code>?</summary><div class="a">Porque <code>EstanciaOut</code> es una interfaz (puerto) definida en la capa de aplicación. Así el caso de uso no depende de JPA ni de la base de datos: se puede cambiar la implementación (otra base, un mock en las pruebas) sin modificar el servicio.</div></details><details class="q"><summary>¿Qué capa no tiene ninguna anotación de Spring?</summary><div class="a">El dominio (<code>domain/model</code> y <code>domain/exception</code>). Son clases Java puras.</div></details></div>
+
+<div class="complete"><button type="button">Marcar como completado</button><a class="next" href="#m1">Siguiente: Arranque de Angular: configuración, rutas y guards &#8594;</a></div>
+</section><section class="mod" id="m1">
+<div class="eyebrow">Módulo 1 · Frontend</div>
+<h2>Arranque de Angular: configuración, rutas y guards</h2>
+<div class="mmeta"><span>&#9201; 12 min</span><span>Archivos: <code>src/main.ts</code> <code>src/app/app.config.ts</code> <code>src/app/app.routes.ts</code> <code>src/app/core/auth-guard.ts</code> <code>src/app/core/role-guard.ts</code></span></div>
+
+<div class="objectives"><p class="obj-title">Objetivos de aprendizaje</p><p>Al terminar este módulo podrás:</p><ul><li>Explicar qué hace <code>main.ts</code> y qué registra <code>appConfig</code>.</li><li>Leer la tabla de rutas y saber qué componente se carga en cada URL.</li><li>Diferenciar <code>authGuard</code> (¿hay sesión?) de <code>roleGuard</code> (¿el rol puede entrar?).</li></ul></div>
+<h3 id="m1-main">1.1 El punto de entrada: <code>main.ts</code></h3>
+<p>Es el primer archivo que se ejecuta. Arranca la aplicación con el componente raíz <code>App</code> y la configuración <code>appConfig</code>.</p>
+<div class="code"><div class="code-head"><span class="lang">TypeScript</span><span class="file">src/main.ts</span><button class="copy" type="button">Copiar</button></div><pre><code class="lang-ts">import { bootstrapApplication } from &#x27;@angular/platform-browser&#x27;;
+import { appConfig } from &#x27;./app/app.config&#x27;;
+import { App } from &#x27;./app/app&#x27;;
+
+bootstrapApplication(App, appConfig)
+  .catch((err) =&gt; console.error(err));</code></pre></div>
+<h3 id="m1-config">1.2 La configuración global: <code>app.config.ts</code></h3>
+<div class="code"><div class="code-head"><span class="lang">TypeScript</span><span class="file">src/app/app.config.ts</span><button class="copy" type="button">Copiar</button></div><pre><code class="lang-ts">export const appConfig: ApplicationConfig = {
+  providers: [
+    provideBrowserGlobalErrorListeners(),
+    provideRouter(routes),
+    provideHttpClient(withInterceptors([jwtInterceptor, errorInterceptor])),
+  ]
+};</code></pre></div>
+<div class="table-wrap"><table class=""><thead><tr><th>Proveedor</th><th>Qué habilita</th><th>Dónde se usa después</th></tr></thead><tbody><tr><td><code>provideRouter(routes)</code></td><td>El enrutador con la tabla de <code>app.routes.ts</code></td><td>Cada URL carga un componente (módulos 2 y 3)</td></tr><tr><td><code>provideHttpClient(...)</code></td><td>El <code>HttpClient</code> que inyectan los servicios</td><td><code>EstanciaServices</code>, <code>LoginServices</code>… (módulo 4)</td></tr><tr><td><code>withInterceptors([...])</code></td><td>Funciones que se ejecutan en <em>toda</em> petición HTTP</td><td><code>jwtInterceptor</code> y <code>errorInterceptor</code> (módulo 5)</td></tr></tbody></table></div>
+<h3 id="m1-rutas">1.3 La tabla de rutas</h3>
+<p>El componente va a la <strong>ruta</strong>; el servicio va al <strong>endpoint</strong>. La ruta padre <code>''</code> carga el menú (<code>MenuComponent</code>) y adentro, en su <code>&lt;router-outlet&gt;</code>, se dibujan las pantallas hijas.</p>
+<div class="code"><div class="code-head"><span class="lang">TypeScript</span><span class="file">src/app/app.routes.ts (fragmento)</span><button class="copy" type="button">Copiar</button></div><pre><code class="lang-ts">export const routes: Routes = [
+  { path: &#x27;login&#x27;, component: LoginComponent },
+  {
+    path: &#x27;&#x27;,
+    component: MenuComponent,
+    canActivate: [authGuard],          // todas las hijas exigen sesión
+    children: [
+      { path: &#x27;&#x27;, component: DashboardComponent },
+      {
+        path: &#x27;ingresos&#x27;,
+        component: IngresoComponent,
+        canActivate: [roleGuard],      // además, exige un rol
+        data: { roles: [Rol.OPERATOR] }
+      },
+      { path: &#x27;historial&#x27;, component: HistorialComponent },
+      // ...
+    ]
+  },
+  { path: &#x27;**&#x27;, redirectTo: &#x27;&#x27; }
+];</code></pre></div>
+<h3 id="m1-guards">1.4 Los guards</h3>
+<div class="two-col">
+<div class="code"><div class="code-head"><span class="lang">TypeScript</span><span class="file">src/app/core/auth-guard.ts</span><button class="copy" type="button">Copiar</button></div><pre><code class="lang-ts">export const authGuard: CanActivateFn = (route, state) =&gt; {
+  return inject(LoginServices).isAuthenticated()
+    ? true
+    : inject(Router).createUrlTree([&#x27;/login&#x27;]);
+};</code></pre></div>
+<div class="code"><div class="code-head"><span class="lang">TypeScript</span><span class="file">src/app/core/role-guard.ts</span><button class="copy" type="button">Copiar</button></div><pre><code class="lang-ts">export const roleGuard: CanActivateFn = (route, state) =&gt; {
+  const roles = (route.data[&#x27;roles&#x27;] ?? []) as Rol[];
+  return inject(LoginServices).isRole(roles)
+    ? true
+    : inject(Router).createUrlTree([&#x27;/&#x27;]);
+};</code></pre></div>
+</div>
+<div class="table-wrap"><table class=""><thead><tr><th>Guard</th><th>Pregunta que responde</th><th>Si falla</th></tr></thead><tbody><tr><td><code>authGuard</code></td><td>¿Hay un token guardado y no ha expirado?</td><td>Redirige a <code>/login</code></td></tr><tr><td><code>roleGuard</code></td><td>¿El rol de la sesión está en <code>data.roles</code> de la ruta?</td><td>Redirige al inicio <code>/</code></td></tr></tbody></table></div>
+<div class="alert warning"><p class="alert-title">Precaución</p><div>Los guards solo protegen la <strong>navegación</strong> en el navegador. Cualquiera podría llamar a la API con Postman. Por eso el backend vuelve a validar el token y el rol en cada petición (módulo 6). <strong>La seguridad real está en el backend.</strong></div></div>
+<div class="quiz"><h3 class="no-toc">Comprueba tus conocimientos</h3><details class="q"><summary>¿Por qué <code>/tarifas</code> no tiene <code>roleGuard</code> si solo el ADMIN puede crear tarifas?</summary><div class="a">Porque ambos roles pueden <em>ver</em> las tarifas. Lo que se restringe es la escritura, y eso lo controla el backend: un POST/PATCH a <code>/rates</code> de un OPERATOR recibe 403.</div></details><details class="q"><summary>¿Qué devuelve un guard para redirigir?</summary><div class="a">Un <code>UrlTree</code> creado con <code>router.createUrlTree([...])</code>. Si devuelve <code>true</code>, la navegación continúa.</div></details></div>
+
+<div class="complete"><button type="button">Marcar como completado</button><a class="next" href="#m2">Siguiente: Iniciar sesión: de dónde sale el token JWT &#8594;</a></div>
+</section><section class="mod" id="m2">
+<div class="eyebrow">Módulo 2 · Frontend + Backend</div>
+<h2>Iniciar sesión: de dónde sale el token JWT</h2>
+<div class="mmeta"><span>&#9201; 15 min</span><span>Archivos: <code>login-component.ts</code> <code>login-services.ts</code> <code>AuthController.java</code> <code>UsuarioDetailsService.java</code> <code>JWTService.java</code></span></div>
+
+<div class="objectives"><p class="obj-title">Objetivos de aprendizaje</p><p>Al terminar este módulo podrás:</p><ul><li>Seguir el login desde el formulario hasta que el token queda guardado.</li><li>Explicar cómo Spring compara la contraseña con BCrypt.</li><li>Describir qué contiene el token JWT y cuánto dura.</li></ul></div>
+<figure class="flow"><p class="flow-title">Figura 3. Flujo del inicio de sesión</p><div class="flow-row"><div class="flow-node front"><span class="flow-num">1</span><span class="flow-layer">Angular</span><strong>LoginComponent</strong><span class="flow-det">formulario reactivo</span></div><div class="flow-arrow" aria-hidden="true">&#8594;</div><div class="flow-node front"><span class="flow-num">2</span><span class="flow-layer">Angular</span><strong>LoginServices.login()</strong><span class="flow-det">POST /auth/login</span></div><div class="flow-arrow" aria-hidden="true">&#8594;</div><div class="flow-node seg"><span class="flow-num">3</span><span class="flow-layer">Seguridad</span><strong>SecurityConfig</strong><span class="flow-det">ruta pública (permitAll)</span></div><div class="flow-arrow" aria-hidden="true">&#8594;</div><div class="flow-node in"><span class="flow-num">4</span><span class="flow-layer">Adaptador de entrada</span><strong>AuthController</strong><span class="flow-det">authenticate(...)</span></div><div class="flow-arrow" aria-hidden="true">&#8594;</div><div class="flow-node seg"><span class="flow-num">5</span><span class="flow-layer">Seguridad</span><strong>UsuarioDetailsService</strong><span class="flow-det">carga usuario activo</span></div><div class="flow-arrow" aria-hidden="true">&#8594;</div><div class="flow-node out"><span class="flow-num">6</span><span class="flow-layer">Adaptador de salida</span><strong>UsuarioAdapter</strong><span class="flow-det">buscarPorUsername</span></div><div class="flow-arrow" aria-hidden="true">&#8594;</div><div class="flow-node seg"><span class="flow-num">7</span><span class="flow-layer">Seguridad</span><strong>JWTService</strong><span class="flow-det">firma el token</span></div><div class="flow-arrow" aria-hidden="true">&#8594;</div><div class="flow-node resp"><span class="flow-num">8</span><span class="flow-layer">Respuesta</span><strong>200 OK</strong><span class="flow-det">token + rol → localStorage</span></div></div></figure>
+<h3 id="m2-comp">2.1 El componente: valida y se suscribe</h3>
+<div class="code"><div class="code-head"><span class="lang">TypeScript</span><span class="file">src/app/components/login-component/login-component.ts</span><button class="copy" type="button">Copiar</button></div><pre><code class="lang-ts">login(): void {
+  if (this.frmLogin.invalid) {
+    this.frmLogin.markAllAsTouched();   // muestra los errores en pantalla
+    return;
+  }
+  this.error.set(null);
+  this.loading.set(true);
+
+  const raw = this.frmLogin.getRawValue();   // { username, password } tipado
+  this.loginService.login({
+    username: raw.username.trim(),
+    password: raw.password,
+  }).subscribe({
+    next: () =&gt; this.router.navigate([&#x27;/&#x27;]),
+    error: (er: Error) =&gt; {
+      this.error.set(er.message);
+      this.loading.set(false);
+    }
+  });
+}</code></pre></div>
+<p><code>getRawValue()</code> devuelve los valores del formulario con tipos completos (<code>string</code>, no <code>string | undefined</code>) porque el formulario se creó con <code>nonNullable</code>. Por eso se puede llamar a <code>.trim()</code> directamente.</p>
+<h3 id="m2-serv">2.2 El servicio: crea el Observable y guarda la sesión</h3>
+<div class="code"><div class="code-head"><span class="lang">TypeScript</span><span class="file">src/app/services/login-services.ts</span><button class="copy" type="button">Copiar</button></div><pre><code class="lang-ts">login(datos: LoginRequest): Observable&lt;LoginResponse&gt; {
+  return this.httpClient
+    .post&lt;ActionResponse&lt;LoginResponse&gt;&gt;(`${environment.apiURL}/auth/login`, datos)
+    .pipe(
+      map(res =&gt; res.result),                 // saca { username, rol, token }
+      tap(sesion =&gt; {
+        localStorage.setItem(&#x27;sesion&#x27;, JSON.stringify(sesion));
+        this.usuarioSession.set(sesion);      // signal que leen menú y guards
+      })
+    );
+}</code></pre></div>
+<div class="table-wrap"><table class=""><thead><tr><th>Operador RxJS</th><th>Para qué se usa aquí</th></tr></thead><tbody><tr><td><code>map</code></td><td>Transforma la respuesta: de <code>ActionResponse&lt;LoginResponse&gt;</code> a solo <code>LoginResponse</code></td></tr><tr><td><code>tap</code></td><td>Efecto secundario sin cambiar el valor: guarda la sesión en <code>localStorage</code> y en el signal</td></tr></tbody></table></div>
+<h3 id="m2-auth">2.3 El backend: <code>AuthController</code></h3>
+<p>La ruta es pública en <code>SecurityConfig</code> (<code>.requestMatchers(HttpMethod.POST, "/api/v1/auth/login").permitAll()</code>). El controlador delega la verificación de credenciales al <code>AuthenticationManager</code> de Spring Security.</p>
+<div class="code"><div class="code-head"><span class="lang">Java</span><span class="file">infrastructure/controllers/AuthController.java (resumido)</span><button class="copy" type="button">Copiar</button></div><pre><code class="lang-java">@PostMapping(&quot;/login&quot;)
+public ResponseEntity&lt;ActionResponse&lt;LoginResponse&gt;&gt; login(
+        @Valid @RequestBody LoginRequest request, HttpServletRequest httpRequest) {
+    try {
+        Authentication autenticacion = authenticationManager.authenticate(
+                new UsernamePasswordAuthenticationToken(request.username(), request.password()));
+
+        String rol = autenticacion.getAuthorities().iterator().next()
+                .getAuthority().replace(&quot;ROLE_&quot;, &quot;&quot;);
+        String token = jwtService.generar(autenticacion.getName(), rol);
+        // ... auditoría LOGIN_SUCCESS
+        return ResponseEntity.ok(new ActionResponse&lt;&gt;(&quot;Login exitoso&quot;,
+                new LoginResponse(autenticacion.getName(), rol, token)));
+    } catch (AuthenticationException ex) {
+        // ... auditoría LOGIN_FAILED
+        return ResponseEntity.status(HttpStatus.UNAUTHORIZED)
+                .body(new ActionResponse&lt;&gt;(&quot;Credenciales inválidas&quot;, null));
+    }
+}</code></pre></div>
+<h3 id="m2-bcrypt">2.4 ¿Quién compara la contraseña?</h3>
+<p><code>authenticate(...)</code> hace dos cosas internamente: llama a nuestro <code>UsuarioDetailsService</code> para cargar el usuario, y compara la contraseña escrita con el hash guardado usando el <code>PasswordEncoder</code> declarado en <code>SecurityConfig</code> (<code>new BCryptPasswordEncoder()</code>).</p>
+<div class="code"><div class="code-head"><span class="lang">Java</span><span class="file">infrastructure/security/UsuarioDetailsService.java</span><button class="copy" type="button">Copiar</button></div><pre><code class="lang-java">@Override
+public UserDetails loadUserByUsername(String username) throws UsernameNotFoundException {
+    Usuario usuario = usuarioOut.buscarPorUsername(username)        // puerto de salida
+            .orElseThrow(() -&gt; new UsernameNotFoundException(&quot;Usuario no encontrado&quot;));
+
+    boolean activo = &quot;ACTIVO&quot;.equalsIgnoreCase(usuario.getEstado())
+            || &quot;ACTIVE&quot;.equalsIgnoreCase(usuario.getEstado());
+
+    return User.withUsername(usuario.getUsername())
+            .password(usuario.getPassword())     // hash BCrypt guardado
+            .roles(usuario.getRol().name())      // ADMIN u OPERATOR
+            .disabled(!activo)                   // usuario inactivo = no entra
+            .build();
+}</code></pre></div>
+<h3 id="m2-jwt">2.5 El token: <code>JWTService.generar</code></h3>
+<div class="code"><div class="code-head"><span class="lang">Java</span><span class="file">infrastructure/security/JWTService.java</span><button class="copy" type="button">Copiar</button></div><pre><code class="lang-java">public String generar(String username, String rol) {
+    Date actual = new Date();
+    return Jwts.builder()
+            .claim(&quot;rol&quot;, rol)                          // rol dentro del token
+            .subject(username)                          // dueño del token
+            .issuedAt(actual)
+            .expiration(new Date(actual.getTime() + expiration))   // 3 600 000 ms = 1 h
+            .signWith(claveSecreta)                     // firma HMAC con JWT_SECRET
+            .compact();
+}</code></pre></div>
+<div class="table-wrap"><table class=""><thead><tr><th>Parte del JWT</th><th>Contenido en este proyecto</th></tr></thead><tbody><tr><td>Header</td><td>Algoritmo de firma (HS256)</td></tr><tr><td>Payload (claims)</td><td><code>sub</code> = usuario, <code>rol</code>, <code>iat</code> = emitido, <code>exp</code> = expira</td></tr><tr><td>Firma</td><td>HMAC con la clave secreta del servidor. Si alguien cambia el rol, la firma deja de coincidir.</td></tr></tbody></table></div>
+<div class="alert defensa"><p class="alert-title">Pregunta probable en la defensa</p><div><strong>«¿Se puede falsificar el rol del token?»</strong> No. El payload se puede leer (es Base64), pero no modificar: el backend verifica la firma con su clave secreta en cada petición (<code>jwtService.leer</code>). Un token alterado o vencido recibe 401.</div></div>
+<div class="quiz"><h3 class="no-toc">Comprueba tus conocimientos</h3><details class="q"><summary>¿Por qué el login no lleva token?</summary><div class="a">Porque todavía no existe: el token es el resultado del login. Además el <code>jwtInterceptor</code> excluye explícitamente las URL que terminan en <code>/auth/login</code>.</div></details><details class="q"><summary>¿Dónde se guarda la sesión en el navegador y quién la lee?</summary><div class="a">En <code>localStorage</code> (clave <code>sesion</code>) y en el signal <code>usuarioSession</code>. La leen los guards, el menú (según rol) y el <code>jwtInterceptor</code>.</div></details><details class="q"><summary>¿Qué pasa si el usuario está inactivo?</summary><div class="a"><code>UsuarioDetailsService</code> lo construye con <code>disabled(true)</code>; Spring lanza una <code>AuthenticationException</code> y el controlador responde 401.</div></details></div>
+
+<div class="complete"><button type="button">Marcar como completado</button><a class="next" href="#m3">Siguiente: El componente: validar el formulario e iniciar la petición &#8594;</a></div>
+</section><section class="mod" id="m3">
+<div class="eyebrow">Módulo 3 · Frontend · Controlador MVC</div>
+<h2>El componente: validar el formulario e iniciar la petición</h2>
+<div class="mmeta"><span>&#9201; 12 min</span><span>Archivos: <code>ingreso-component.ts</code> <code>ingreso-component.html</code> <code>core/placa-utils.ts</code></span></div>
+
+<div class="objectives"><p class="obj-title">Objetivos de aprendizaje</p><p>Al terminar este módulo podrás:</p><ul><li>Explicar el papel del componente como <em>controlador</em> del patrón MVC.</li><li>Describir las validaciones del formulario reactivo.</li><li>Entender cuándo se dispara la petición HTTP (<code>subscribe</code>).</li></ul></div>
+<h3 id="m3-mvc">3.1 MVC en Angular</h3>
+<div class="table-wrap"><table class=""><thead><tr><th>Parte MVC</th><th>Archivo</th><th>Responsabilidad</th></tr></thead><tbody><tr><td>Modelo</td><td><code>models/estancia.ts</code></td><td>Interfaces: <code>EstanciaRequest</code>, <code>EstanciaResponse</code>…</td></tr><tr><td>Vista</td><td><code>ingreso-component.html</code></td><td>Formulario y listas; se enlaza con <code>[formGroup]</code> y <code>(ngSubmit)</code></td></tr><tr><td>Controlador</td><td><code>ingreso-component.ts</code></td><td>Estado (signals), validaciones y llamada al servicio</td></tr></tbody></table></div>
+<h3 id="m3-form">3.2 El formulario reactivo</h3>
+<div class="code"><div class="code-head"><span class="lang">TypeScript</span><span class="file">ingreso-component.ts</span><button class="copy" type="button">Copiar</button></div><pre><code class="lang-ts">frmIngreso = this.frmBuilder.nonNullable.group({
+  placa: [&#x27;&#x27;, [Validators.required, noVacio, Validators.pattern(PATRON_PLACA)]],
+  tipo: [&#x27;&#x27; as TipoVehiculo | &#x27;&#x27;, Validators.required],
+});</code></pre></div>
+<div class="code"><div class="code-head"><span class="lang">HTML</span><span class="file">ingreso-component.html</span><button class="copy" type="button">Copiar</button></div><pre><code class="lang-html">&lt;form [formGroup]=&quot;frmIngreso&quot; (ngSubmit)=&quot;registrar()&quot; class=&quot;form-grid&quot;&gt;
+  &lt;input formControlName=&quot;placa&quot; (input)=&quot;formatearPlaca()&quot; ... /&gt;
+  &lt;select formControlName=&quot;tipo&quot;&gt; ... &lt;/select&gt;
+&lt;/form&gt;</code></pre></div>
+<p><code>formatearPlaca()</code> se ejecuta en cada tecla: pasa a mayúsculas, quita símbolos y coloca el guion. Así el usuario no puede escribir un formato inválido.</p>
+<h3 id="m3-reg">3.3 El método <code>registrar()</code></h3>
+<div class="code"><div class="code-head"><span class="lang">TypeScript</span><span class="file">ingreso-component.ts</span><button class="copy" type="button">Copiar</button></div><pre><code class="lang-ts">registrar(): void {
+  if (this.frmIngreso.invalid) {
+    this.frmIngreso.markAllAsTouched();
+    return;
+  }
+  const raw = this.frmIngreso.getRawValue();
+  const placa = raw.placa.trim().toUpperCase();
+
+  // Validaciones previas (el backend vuelve a validar)
+  if (this.placaDentro(placa)) {
+    this.error.set(`La placa ${placa} ya se encuentra dentro del parqueadero.`);
+    return;
+  }
+  if (this.sinPuestos()) {
+    this.error.set(&#x27;No hay puestos disponibles en este momento.&#x27;);
+    return;
+  }
+
+  this.saving.set(true);
+  this.estanciaServices.registrarIngreso({
+    plate: placa,
+    vehicleType: raw.tipo as TipoVehiculo,
+  }).subscribe({                                  // &lt;- aquí se envía la petición
+    next: (estancia) =&gt; {
+      this.ultimoIngreso.set(estancia);
+      this.mensaje.set(`Ingreso registrado: ${estancia.plate}.`);
+      this.frmIngreso.reset({ placa: &#x27;&#x27;, tipo: &#x27;&#x27; });
+      this.cargarDatos();                          // refresca listas y puestos libres
+    },
+    error: (err: Error) =&gt; {
+      this.saving.set(false);
+      this.error.set(err.message);                 // mensaje del backend en pantalla
+    }
+  });
+}</code></pre></div>
+<div class="table-wrap"><table class=""><thead><tr><th>Línea clave</th><th>Qué hace</th></tr></thead><tbody><tr><td><code>markAllAsTouched()</code></td><td>Marca todos los campos como tocados para que la vista muestre los mensajes de error</td></tr><tr><td><code>placaDentro / sinPuestos</code></td><td>Validación previa con los datos ya cargados: evita una petición que sabemos que fallará</td></tr><tr><td><code>.subscribe({ next, error })</code></td><td>Ejecuta el Observable. Sin <code>subscribe</code> no sale ninguna petición HTTP</td></tr><tr><td><code>signal.set(...)</code></td><td>Cambia el estado; la vista se actualiza sola donde se lee <code>mensaje()</code> o <code>error()</code></td></tr></tbody></table></div>
+<div class="alert tip"><p class="alert-title">Sugerencia</p><div>Las validaciones existen en <strong>tres lugares</strong> y cada uno tiene su motivo: en el formulario (experiencia de usuario), en el DTO del backend con <code>@Valid</code> (nadie se salta la API) y en el servicio/dominio (reglas de negocio que dependen de la base de datos, como «la placa ya está dentro»).</div></div>
+<div class="quiz"><h3 class="no-toc">Comprueba tus conocimientos</h3><details class="q"><summary>¿Qué pasa si se quita el <code>.subscribe(...)</code>?</summary><div class="a">Nada: el Observable de <code>HttpClient</code> es <em>frío</em>; solo envía la petición cuando alguien se suscribe.</div></details><details class="q"><summary>¿Por qué el componente no llama a <code>HttpClient</code> directamente?</summary><div class="a">Por separación de responsabilidades: el componente maneja estado y vista; el servicio encapsula la URL, el formato del backend y el manejo de errores, y puede reutilizarse en otras pantallas.</div></details></div>
+
+<div class="complete"><button type="button">Marcar como completado</button><a class="next" href="#m4">Siguiente: El servicio Angular: crear el Observable hacia el endpoint &#8594;</a></div>
+</section><section class="mod" id="m4">
+<div class="eyebrow">Módulo 4 · Frontend · Servicio</div>
+<h2>El servicio Angular: crear el Observable hacia el endpoint</h2>
+<div class="mmeta"><span>&#9201; 10 min</span><span>Archivos: <code>services/estancia-services.ts</code> <code>environments/environment.ts</code> <code>models/estancia.ts</code></span></div>
+
+<div class="objectives"><p class="obj-title">Objetivos de aprendizaje</p><p>Al terminar este módulo podrás:</p><ul><li>Explicar dónde se crea el Observable y dónde se consume.</li><li>Leer un <code>pipe</code> con <code>map</code> y <code>catchError</code>.</li><li>Entender por qué el servicio <em>normaliza</em> la respuesta del backend.</li></ul></div>
+<h3 id="m4-url">4.1 La URL base</h3>
+<div class="code"><div class="code-head"><span class="lang">TypeScript</span><span class="file">src/environments/environment.ts</span><button class="copy" type="button">Copiar</button></div><pre><code class="lang-ts">export const environment = {
+  apiURL: &#x27;http://localhost:8080/api/v1&#x27;
+};</code></pre><div class="code-note">En Render, <code>scripts/configurar-api.mjs</code> reemplaza esta URL al compilar con <code>npm run build:render</code>.</div></div>
+<h3 id="m4-obs">4.2 <code>registrarIngreso</code></h3>
+<div class="code"><div class="code-head"><span class="lang">TypeScript</span><span class="file">src/app/services/estancia-services.ts</span><button class="copy" type="button">Copiar</button></div><pre><code class="lang-ts">@Injectable({ providedIn: &#x27;root&#x27; })
+export class EstanciaServices {
+  private httpClient = inject(HttpClient);
+  private url = `${environment.apiURL}/stays`;
+
+  registrarIngreso(datos: EstanciaRequest): Observable&lt;EstanciaResponse&gt; {
+    return this.httpClient
+      .post&lt;IngresoApiResponse&gt;(this.url, datos)       // 1. crea el Observable (aún no envía)
+      .pipe(
+        map(res =&gt; this.normalizarIngreso(res)),        // 2. adapta la respuesta del backend
+        catchError(err =&gt; this.manejarError(err))       // 3. convierte el error en mensaje
+      );
+  }</code></pre></div>
+<div class="code"><div class="code-head"><span class="lang">TypeScript</span><span class="file">src/app/services/estancia-services.ts</span><button class="copy" type="button">Copiar</button></div><pre><code class="lang-ts">  private normalizarIngreso(res: IngresoApiResponse): EstanciaResponse {
+    return {
+      id: res.stayId,
+      plate: res.plate,
+      vehicleType: res.vehicleType as EstanciaResponse[&#x27;vehicleType&#x27;],
+      spotCode: res.space?.number ?? &#x27;&#x27;,     // { space: { id, number } } -&gt; &#x27;A-014&#x27;
+      entryTime: res.entryAt,
+      status: res.status
+    };
+  }
+
+  private manejarError(error: HttpErrorResponse) {
+    const mensaje = error.error?.message || error.error?.detail || error.message
+      || &#x27;Ocurrió un error al comunicarse con el servidor.&#x27;;
+    return throwError(() =&gt; new Error(mensaje));
+  }</code></pre></div>
+<div class="table-wrap"><table class=""><thead><tr><th>Quién</th><th>Qué hace con el Observable</th></tr></thead><tbody><tr><td>Servicio</td><td>Lo <strong>crea</strong> y lo transforma con <code>pipe</code>. Devuelve un <code>Observable&lt;EstanciaResponse&gt;</code></td></tr><tr><td>Componente</td><td>Se <strong>suscribe</strong>: dispara la petición y recibe <code>next</code> o <code>error</code></td></tr><tr><td><code>forkJoin</code> (dashboard, ingreso)</td><td>Combina varios Observables y emite cuando <em>todos</em> responden</td></tr></tbody></table></div>
+<div class="alert note"><p class="alert-title">Nota</p><div>Algunos endpoints responden dentro de <code>ActionResponse { message, result }</code> (usuarios, puestos, tarifas, historial) y otros devuelven el DTO directo (ingreso, cotización, pago, salida). El servicio oculta esa diferencia al componente: el componente siempre recibe un <code>EstanciaResponse</code> con los mismos nombres.</div></div>
+<div class="quiz"><h3 class="no-toc">Comprueba tus conocimientos</h3><details class="q"><summary>¿Qué diferencia hay entre <code>map</code> y <code>tap</code>?</summary><div class="a"><code>map</code> devuelve un valor nuevo (transforma); <code>tap</code> ejecuta un efecto y deja pasar el mismo valor.</div></details><details class="q"><summary>¿Por qué <code>manejarError</code> devuelve <code>throwError</code> en vez del mensaje?</summary><div class="a">Para que el Observable siga fallando: así el componente lo recibe en su callback <code>error</code> como un <code>Error</code> con un mensaje legible.</div></details></div>
+
+<div class="complete"><button type="button">Marcar como completado</button><a class="next" href="#m5">Siguiente: Interceptores: el token sale y los errores vuelven &#8594;</a></div>
+</section><section class="mod" id="m5">
+<div class="eyebrow">Módulo 5 · Frontend · core</div>
+<h2>Interceptores: el token sale y los errores vuelven</h2>
+<div class="mmeta"><span>&#9201; 8 min</span><span>Archivos: <code>core/jwt-interceptor.ts</code> <code>core/error-interceptor.ts</code></span></div>
+
+<div class="objectives"><p class="obj-title">Objetivos de aprendizaje</p><p>Al terminar este módulo podrás:</p><ul><li>Explicar cómo se agrega el token a <em>todas</em> las peticiones sin repetir código.</li><li>Describir qué hace la app cuando el backend responde 401.</li></ul></div>
+<h3 id="m5-jwt">5.1 <code>jwtInterceptor</code>: agrega el token</h3>
+<div class="code"><div class="code-head"><span class="lang">TypeScript</span><span class="file">src/app/core/jwt-interceptor.ts</span><button class="copy" type="button">Copiar</button></div><pre><code class="lang-ts">export const jwtInterceptor: HttpInterceptorFn = (req, next) =&gt; {
+  const token = inject(LoginServices).getToken();
+
+  const isSource = req.url.startsWith(environment.apiURL);   // solo hacia nuestra API
+  const isLogin = req.url.endsWith(&#x27;/auth/login&#x27;);          // el login no lleva token
+
+  if (token &amp;&amp; isSource &amp;&amp; !isLogin) {
+    req = req.clone({                                       // las peticiones son inmutables
+      setHeaders: { Authorization: `Bearer ${token}` }
+    });
+  }
+  return next(req);
+};</code></pre></div>
+<h3 id="m5-err">5.2 <code>errorInterceptor</code>: traduce errores y cierra la sesión</h3>
+<div class="code"><div class="code-head"><span class="lang">TypeScript</span><span class="file">src/app/core/error-interceptor.ts</span><button class="copy" type="button">Copiar</button></div><pre><code class="lang-ts">export const errorInterceptor: HttpInterceptorFn = (req, next) =&gt; {
+  const loginServices = inject(LoginServices);
+  const router = inject(Router);
+
+  return next(req).pipe(
+    catchError((er: HttpErrorResponse) =&gt; {
+      let message: string;
+      if (er.status === 0) {
+        message = &#x27;No se pudo conectar con el servidor&#x27;;   // backend apagado o dormido
+      } else {
+        message = er.error?.message ?? &#x27;Error no controlado&#x27;;
+      }
+      if (er.status === 401) {                             // token vencido o inválido
+        loginServices.logout();
+        router.navigate([&#x27;/login&#x27;]);
+      }
+      return throwError(() =&gt; new Error(message));
+    })
+  );
+};</code></pre></div>
+<figure class="flow"><p class="flow-title">Figura 4. Orden de los interceptores</p>
+<div class="seq">
+ <div class="seq-row"><span class="seq-a front">Componente</span><span class="seq-m">subscribe()</span></div>
+ <div class="seq-row"><span class="seq-a front">jwtInterceptor</span><span class="seq-m">→ agrega <code>Authorization</code></span></div>
+ <div class="seq-row"><span class="seq-a front">errorInterceptor</span><span class="seq-m">→ deja pasar la petición</span></div>
+ <div class="seq-row"><span class="seq-a seg">Backend</span><span class="seq-m">responde 201 o un error</span></div>
+ <div class="seq-row"><span class="seq-a front">errorInterceptor</span><span class="seq-m">← si es error: crea <code>Error(message)</code>; si es 401: logout</span></div>
+ <div class="seq-row"><span class="seq-a front">Servicio → Componente</span><span class="seq-m">← <code>next</code> o <code>error</code></span></div>
+</div></figure>
+<div class="alert note"><p class="alert-title">Nota</p><div>Como el <code>errorInterceptor</code> ya convierte la respuesta en un <code>Error</code>, cuando llega al <code>catchError</code> del servicio <code>error.error?.message</code> no existe y se usa <code>error.message</code>, que contiene el mismo texto del backend. El resultado para el usuario es el mismo mensaje.</div></div>
+<div class="quiz"><h3 class="no-toc">Comprueba tus conocimientos</h3><details class="q"><summary>¿Por qué se usa <code>req.clone(...)</code>?</summary><div class="a">Las peticiones <code>HttpRequest</code> son inmutables; para agregar un encabezado se crea una copia modificada.</div></details><details class="q"><summary>¿Qué ve el usuario si el backend de Render está dormido?</summary><div class="a">Status 0 → «No se pudo conectar con el servidor», o la petición tarda hasta que el servicio despierta (≈1 min).</div></details></div>
+
+<div class="complete"><button type="button">Marcar como completado</button><a class="next" href="#m6">Siguiente: Llegada al backend: CORS, JWTFilter y reglas por rol &#8594;</a></div>
+</section><section class="mod" id="m6">
+<div class="eyebrow">Módulo 6 · Backend · Seguridad</div>
+<h2>Llegada al backend: CORS, JWTFilter y reglas por rol</h2>
+<div class="mmeta"><span>&#9201; 15 min</span><span>Archivos: <code>infrastructure/config/SecurityConfig.java</code> <code>infrastructure/security/JWTFilter.java</code> <code>application.yaml</code></span></div>
+
+<div class="objectives"><p class="obj-title">Objetivos de aprendizaje</p><p>Al terminar este módulo podrás:</p><ul><li>Seguir la petición por la cadena de filtros de Spring Security.</li><li>Explicar cuándo se responde 401 y cuándo 403.</li><li>Explicar por qué la API es <em>stateless</em>.</li></ul></div>
+<figure class="flow"><p class="flow-title">Figura 5. Filtros antes de llegar al controlador</p><div class="flow-row"><div class="flow-node seg"><span class="flow-num">1</span><span class="flow-layer">Seguridad</span><strong>CORS</strong><span class="flow-det">¿el origen está permitido?</span></div><div class="flow-arrow" aria-hidden="true">&#8594;</div><div class="flow-node seg"><span class="flow-num">2</span><span class="flow-layer">Seguridad</span><strong>JWTFilter</strong><span class="flow-det">lee y verifica el token</span></div><div class="flow-arrow" aria-hidden="true">&#8594;</div><div class="flow-node seg"><span class="flow-num">3</span><span class="flow-layer">Seguridad</span><strong>authorizeHttpRequests</strong><span class="flow-det">¿el rol puede usar la ruta?</span></div><div class="flow-arrow" aria-hidden="true">&#8594;</div><div class="flow-node seg"><span class="flow-num">4</span><span class="flow-layer">Seguridad</span><strong>@PreAuthorize</strong><span class="flow-det">segunda verificación en el método</span></div><div class="flow-arrow" aria-hidden="true">&#8594;</div><div class="flow-node in"><span class="flow-num">5</span><span class="flow-layer">Adaptador de entrada</span><strong>EstanciaController</strong><span class="flow-det">la petición llega al adaptador</span></div></div></figure>
+<h3 id="m6-cors">6.1 CORS</h3>
+<p>El frontend (<code>localhost:4200</code> o la URL de Render) y el backend tienen orígenes distintos. El navegador solo deja leer la respuesta si el backend lo autoriza. Los orígenes salen de la variable <code>CORS_ORIGINS</code>.</p>
+<div class="code"><div class="code-head"><span class="lang">YAML</span><span class="file">src/main/resources/application.yaml</span><button class="copy" type="button">Copiar</button></div><pre><code class="lang-yaml">server:
+  port: ${PORT:8080}
+cors:
+  origins: ${CORS_ORIGINS:http://localhost:4200}
+parqueadero:
+  cortesia-minutos: ${COURTESY_MINUTES:15}</code></pre></div>
+<h3 id="m6-filter">6.2 <code>JWTFilter</code>: quién es el usuario</h3>
+<div class="code"><div class="code-head"><span class="lang">Java</span><span class="file">infrastructure/security/JWTFilter.java</span><button class="copy" type="button">Copiar</button></div><pre><code class="lang-java">@Override
+protected void doFilterInternal(HttpServletRequest request, HttpServletResponse response,
+                                FilterChain filterChain) throws ServletException, IOException {
+    String header = request.getHeader(HttpHeaders.AUTHORIZATION);
+    if (header != null &amp;&amp; header.startsWith(&quot;Bearer &quot;)) {
+        String token = header.substring(7);
+        try {
+            Claims payload = jwtService.leer(token);          // verifica firma y expiración
+            String rol = payload.get(&quot;rol&quot;, String.class);
+            UsernamePasswordAuthenticationToken autenticado = new UsernamePasswordAuthenticationToken(
+                    payload.getSubject(), null,
+                    List.of(new SimpleGrantedAuthority(&quot;ROLE_&quot;.concat(rol != null ? rol : &quot;OPERATOR&quot;))));
+            SecurityContextHolder.getContext().setAuthentication(autenticado);
+        } catch (Exception e) {
+            response.setStatus(HttpServletResponse.SC_UNAUTHORIZED);
+            response.getWriter().write(&quot;{\&quot;message\&quot;: \&quot;Token inválido o expirado\&quot;, \&quot;result\&quot;: null}&quot;);
+            return;                                           // la petición no continúa
+        }
+    }
+    filterChain.doFilter(request, response);
+}</code></pre></div>
+<p>El filtro guarda en el <code>SecurityContext</code> el usuario (<code>subject</code>) y su rol con el prefijo <code>ROLE_</code>. Ese mismo objeto es el <code>Authentication</code> que luego recibe el controlador.</p>
+<h3 id="m6-rules">6.3 Reglas por ruta</h3>
+<div class="code"><div class="code-head"><span class="lang">Java</span><span class="file">infrastructure/config/SecurityConfig.java (fragmento simplificado)</span><button class="copy" type="button">Copiar</button></div><pre><code class="lang-java">http.cors(Customizer.withDefaults())
+    .csrf(AbstractHttpConfigurer::disable)
+    .sessionManagement(s -&gt; s.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
+    .authorizeHttpRequests(auth -&gt; auth
+        .requestMatchers(HttpMethod.POST, &quot;/api/v1/auth/login&quot;).permitAll()
+        .requestMatchers(&quot;/api/v1/users/**&quot;).hasRole(&quot;ADMIN&quot;)
+        .requestMatchers(HttpMethod.GET, &quot;/api/v1/spaces/**&quot;, &quot;/api/v1/rates/**&quot;).hasAnyRole(&quot;ADMIN&quot;, &quot;OPERATOR&quot;)
+        .requestMatchers(&quot;/api/v1/spaces/**&quot;, &quot;/api/v1/rates/**&quot;).hasRole(&quot;ADMIN&quot;)
+        .requestMatchers(HttpMethod.POST, &quot;/api/v1/stays&quot;).hasRole(&quot;OPERATOR&quot;)
+        .requestMatchers(HttpMethod.POST, &quot;/api/v1/stays/*/payments&quot;, &quot;/api/v1/stays/*/exit&quot;).hasRole(&quot;OPERATOR&quot;)
+        .requestMatchers(&quot;/api/v1/stays/**&quot;).hasAnyRole(&quot;ADMIN&quot;, &quot;OPERATOR&quot;)
+        .anyRequest().authenticated())
+    .exceptionHandling(ex -&gt; ex
+        .authenticationEntryPoint((req, res, e) -&gt; respuesta(res, 401, &quot;Usuario no logueado&quot;))
+        .accessDeniedHandler((req, res, e) -&gt; respuesta(res, 403, &quot;Acceso denegado&quot;)))
+    .addFilterBefore(new JWTFilter(jwtService), UsernamePasswordAuthenticationFilter.class);</code></pre></div>
+<div class="table-wrap"><table class=""><thead><tr><th>Situación</th><th>Quién responde</th><th>Código</th><th>Mensaje</th></tr></thead><tbody><tr><td>Sin token en una ruta protegida</td><td><code>authenticationEntryPoint</code></td><td><span class='pill r'>401</span></td><td>Usuario no logueado</td></tr><tr><td>Token alterado o vencido</td><td><code>JWTFilter</code></td><td><span class='pill r'>401</span></td><td>Token inválido o expirado</td></tr><tr><td>Token válido, rol sin permiso (ADMIN hace POST /stays)</td><td><code>accessDeniedHandler</code></td><td><span class='pill o'>403</span></td><td>Acceso denegado</td></tr><tr><td>Token válido y rol correcto</td><td>Continúa al controlador</td><td>—</td><td>—</td></tr></tbody></table></div>
+<div class="alert important"><p class="alert-title">Importante</p><div>Las reglas se evalúan <strong>en orden</strong> y gana la primera que coincide. Por eso las reglas específicas (POST <code>/stays</code>) van antes que la general (<code>/stays/**</code>).</div></div>
+<div class="alert defensa"><p class="alert-title">Pregunta probable en la defensa</p><div><strong>«¿Por qué desactivaron CSRF?»</strong> Porque la API es <em>stateless</em>: no usa cookies de sesión, sino un token que el cliente envía en el encabezado <code>Authorization</code>. El ataque CSRF aprovecha cookies que el navegador envía solo; aquí no existen.</div></div>
+<div class="quiz"><h3 class="no-toc">Comprueba tus conocimientos</h3><details class="q"><summary>Si ya está la regla en <code>SecurityConfig</code>, ¿para qué sirve <code>@PreAuthorize("hasRole('OPERATOR')")</code> en el controlador?</summary><div class="a">Es una segunda barrera (defensa en profundidad): si alguien cambia o reordena las reglas por URL, el método sigue protegido. Se activa con <code>@EnableMethodSecurity</code>.</div></details><details class="q"><summary>¿Dónde queda la sesión del usuario en el servidor?</summary><div class="a">En ningún lado: es stateless. Cada petición trae el token y el filtro reconstruye la identidad en el <code>SecurityContext</code> solo para esa petición.</div></details></div>
+
+<div class="complete"><button type="button">Marcar como completado</button><a class="next" href="#m7">Siguiente: El controlador REST y el DTO validado &#8594;</a></div>
+</section><section class="mod" id="m7">
+<div class="eyebrow">Módulo 7 · Hexagonal · Adaptador de entrada</div>
+<h2>El controlador REST y el DTO validado</h2>
+<div class="mmeta"><span>&#9201; 10 min</span><span>Archivos: <code>infrastructure/controllers/EstanciaController.java</code> <code>dtos/IngresoRequest.java</code> <code>dtos/ValidacionVehiculo.java</code></span></div>
+
+<div class="objectives"><p class="obj-title">Objetivos de aprendizaje</p><p>Al terminar este módulo podrás:</p><ul><li>Explicar por qué el controlador es un <em>adaptador de entrada</em>.</li><li>Describir qué valida <code>@Valid</code> antes de llegar al caso de uso.</li><li>Identificar de dónde sale el usuario operador.</li></ul></div>
+<h3 id="m7-ctrl">7.1 <code>EstanciaController</code></h3>
+<div class="code"><div class="code-head"><span class="lang">Java</span><span class="file">infrastructure/controllers/EstanciaController.java</span><button class="copy" type="button">Copiar</button></div><pre><code class="lang-java">@RestController
+@RequestMapping(&quot;/api/v1/stays&quot;)
+@RequiredArgsConstructor
+public class EstanciaController {
+
+    private final EstanciaIn estanciaIn;          // PUERTO de entrada (interfaz), no el servicio
+    private final IngresoMapper ingresoMapper;
+
+    // POST /api/v1/stays - solo OPERATOR
+    @PostMapping
+    @PreAuthorize(&quot;hasRole(&#x27;OPERATOR&#x27;)&quot;)
+    public ResponseEntity&lt;IngresoResponse&gt; registrarIngreso(@Valid @RequestBody IngresoRequest request,
+                                                            Authentication authentication) {
+        Estancia estancia = estanciaIn.registrarIngreso(
+                request.plate(), request.vehicleType(), authentication.getName());
+        return ResponseEntity.status(HttpStatus.CREATED).body(ingresoMapper.toResponse(estancia));
+    }
+}</code></pre></div>
+<div class="table-wrap"><table class=""><thead><tr><th>Elemento</th><th>Qué hace</th></tr></thead><tbody><tr><td><code>@RestController</code> + <code>@RequestMapping</code></td><td>Expone la clase como API REST bajo <code>/api/v1/stays</code>; los retornos se convierten a JSON</td></tr><tr><td><code>@RequestBody</code></td><td>Convierte el JSON del cuerpo en el record <code>IngresoRequest</code></td></tr><tr><td><code>@Valid</code></td><td>Ejecuta las anotaciones de validación del DTO; si falla responde 400 sin entrar al método</td></tr><tr><td><code>Authentication</code></td><td>Lo inyecta Spring desde el <code>SecurityContext</code> que llenó el <code>JWTFilter</code>; <code>getName()</code> es el usuario del token</td></tr><tr><td><code>EstanciaIn</code></td><td>El controlador habla con el <strong>puerto</strong>; no sabe qué clase lo implementa</td></tr><tr><td><code>ResponseEntity.status(201)</code></td><td>Código <em>Created</em> porque se creó un recurso nuevo</td></tr></tbody></table></div>
+<h3 id="m7-dto">7.2 El DTO de entrada</h3>
+<div class="code"><div class="code-head"><span class="lang">Java</span><span class="file">infrastructure/controllers/dtos/IngresoRequest.java</span><button class="copy" type="button">Copiar</button></div><pre><code class="lang-java">public record IngresoRequest(
+        @NotBlank(message = &quot;La placa es obligatoria&quot;)
+        @Size(max = 15, message = &quot;La placa no puede tener mas de 15 caracteres&quot;)
+        @Pattern(regexp = ValidacionVehiculo.PATRON_PLACA, message = ValidacionVehiculo.MENSAJE_PLACA)
+        String plate,
+
+        @NotBlank(message = &quot;El tipo de vehiculo es obligatorio&quot;)
+        @Pattern(regexp = ValidacionVehiculo.PATRON_TIPO, message = ValidacionVehiculo.MENSAJE_TIPO)
+        String vehicleType
+) { }</code></pre></div>
+<div class="code"><div class="code-head"><span class="lang">Java</span><span class="file">infrastructure/controllers/dtos/ValidacionVehiculo.java</span><button class="copy" type="button">Copiar</button></div><pre><code class="lang-java">// Letras + guion + numeros: ABC-123, ABC-1234 (auto) o AB-123C (moto)
+public static final String PATRON_PLACA = &quot;(?i)\\s*[A-Z]{2,3}-\\d{3,4}[A-Z]?\\s*&quot;;
+public static final String PATRON_TIPO  = &quot;(?i)\\s*(CAR|MOTORCYCLE)\\s*&quot;;</code></pre></div>
+<div class="alert tip"><p class="alert-title">Sugerencia</p><div><strong>DTO vs. dominio:</strong> el DTO (<code>IngresoRequest</code>) es el <em>contrato HTTP</em> y vive en infraestructura. El dominio (<code>Estancia</code>) nunca se expone directamente como JSON. Así se puede cambiar la API sin tocar el negocio, y no se filtran datos internos (por ejemplo, contraseñas).</div></div>
+<div class="quiz"><h3 class="no-toc">Comprueba tus conocimientos</h3><details class="q"><summary>¿Por qué el operador no se envía en el JSON?</summary><div class="a">Porque se confiaría en el cliente. Se toma del token verificado (<code>authentication.getName()</code>), que no se puede falsificar.</div></details><details class="q"><summary>¿Qué código devuelve un JSON sin <code>plate</code>?</summary><div class="a">400. <code>@Valid</code> lanza <code>MethodArgumentNotValidException</code> y el manejador responde con el mensaje «La placa es obligatoria».</div></details></div>
+
+<div class="complete"><button type="button">Marcar como completado</button><a class="next" href="#m8">Siguiente: Puerto de entrada y servicio: las reglas del caso de uso &#8594;</a></div>
+</section><section class="mod" id="m8">
+<div class="eyebrow">Módulo 8 · Hexagonal · Aplicación</div>
+<h2>Puerto de entrada y servicio: las reglas del caso de uso</h2>
+<div class="mmeta"><span>&#9201; 15 min</span><span>Archivos: <code>application/ports/in/EstanciaIn.java</code> <code>application/services/EstanciaService.java</code></span></div>
+
+<div class="objectives"><p class="obj-title">Objetivos de aprendizaje</p><p>Al terminar este módulo podrás:</p><ul><li>Explicar el contrato del puerto de entrada.</li><li>Recorrer, paso a paso, las reglas del registro de ingreso.</li><li>Explicar por qué todo ocurre dentro de una transacción.</li></ul></div>
+<h3 id="m8-port">8.1 El puerto de entrada</h3>
+<div class="code"><div class="code-head"><span class="lang">Java</span><span class="file">application/ports/in/EstanciaIn.java</span><button class="copy" type="button">Copiar</button></div><pre><code class="lang-java">public interface EstanciaIn {
+    // Registra el ingreso de un vehiculo. usernameOperador es el usuario autenticado
+    Estancia registrarIngreso(String placa, String tipoVehiculo, String usernameOperador);
+
+    // Consulta una estancia por su identificador
+    Estancia buscarPorId(Long id);
+}</code></pre></div>
+<p>Recibe tipos simples (no el DTO ni objetos HTTP). Cualquier adaptador de entrada (REST hoy, una cola de mensajes o una consola mañana) podría usar el mismo caso de uso.</p>
+<h3 id="m8-serv">8.2 El servicio que lo implementa</h3>
+<div class="code"><div class="code-head"><span class="lang">Java</span><span class="file">application/services/EstanciaService.java</span><button class="copy" type="button">Copiar</button></div><pre><code class="lang-java">@Service
+@Transactional
+@RequiredArgsConstructor
+public class EstanciaService implements EstanciaIn {
+
+    private final EstanciaOut estanciaOut;     // solo PUERTOS de salida
+    private final VehiculoOut vehiculoOut;
+    private final PuestoOut puestoOut;
+    private final TarifaOut tarifaOut;
+    private final UsuarioOut usuarioOut;
+
+    @Override
+    public Estancia registrarIngreso(String placa, String tipoVehiculo, String usernameOperador) {
+        String placaNormalizada = normalizarPlaca(placa);                 // 1
+        String tipo = normalizarTipo(tipoVehiculo);
+
+        Usuario operador = usuarioOut.buscarPorUsername(usernameOperador)  // 2
+                .orElseThrow(() -&gt; new RecursoNoEncontradoException(&quot;Usuario no encontrado: &quot; + usernameOperador));
+
+        if (estanciaOut.buscarAbiertaPorPlaca(placaNormalizada).isPresent()) {   // 3
+            throw new ReglaNegocioException(ReglaNegocioException.PLATE_HAS_ACTIVE_STAY,
+                    &quot;La placa ya tiene una estancia activa&quot;);
+        }
+
+        Tarifa tarifa = tarifaOut.buscarActivaPorTipo(tipo)               // 4
+                .orElseThrow(() -&gt; new RecursoNoEncontradoException(
+                        &quot;No existe una tarifa activa para el tipo de vehiculo: &quot; + tipo));
+
+        Puesto puesto = puestoOut.buscarLibreCompatible(tipo)             // 5 (con bloqueo)
+                .orElseThrow(() -&gt; new ReglaNegocioException(ReglaNegocioException.NO_SPACE_AVAILABLE,
+                        &quot;No hay puestos disponibles para el tipo de vehiculo: &quot; + tipo));
+
+        Vehiculo vehiculo = obtenerOCrearVehiculo(placaNormalizada, tipo); // 6
+
+        return estanciaOut.guardar(Estancia.nueva(vehiculo, puesto, tarifa, operador));  // 7 y 8
+    }
+}</code></pre></div>
+<div class="table-wrap"><table class=""><thead><tr><th>Paso</th><th>Regla de negocio</th><th>Si no se cumple</th></tr></thead><tbody><tr><td>1</td><td>Placa y tipo sin espacios, en mayúsculas y con longitud válida</td><td><code>DatoInvalidoException</code> → <span class='pill o'>400</span></td></tr><tr><td>2</td><td>El operador del token existe</td><td><code>RecursoNoEncontradoException</code> → <span class='pill o'>404</span></td></tr><tr><td>3</td><td>La placa no tiene otra estancia ACTIVE o PENDING_EXIT</td><td><code>PLATE_HAS_ACTIVE_STAY</code> → <span class='pill r'>409</span></td></tr><tr><td>4</td><td>Existe una tarifa activa para el tipo de vehículo</td><td><code>RecursoNoEncontradoException</code> → <span class='pill o'>404</span></td></tr><tr><td>5</td><td>Hay un puesto disponible, compatible y sin estancia abierta</td><td><code>NO_SPACE_AVAILABLE</code> → <span class='pill r'>409</span></td></tr><tr><td>6</td><td>El vehículo se reutiliza por placa o se crea (solo placa y tipo)</td><td>—</td></tr><tr><td>7</td><td>El dominio crea la estancia: hora de entrada, operador, estado ACTIVE</td><td>—</td></tr><tr><td>8</td><td>Se guarda por el puerto de salida</td><td>—</td></tr></tbody></table></div>
+<h3 id="m8-tx">8.3 ¿Por qué <code>@Transactional</code>?</h3>
+<p>El ingreso escribe en varias tablas (vehículo y estancia) y bloquea un puesto. Con una transacción, <strong>o se guarda todo o no se guarda nada</strong>: si falla el paso 7, el vehículo creado en el paso 6 se deshace (<em>rollback</em>). Además, el bloqueo del puesto (paso 5) se mantiene hasta el final de esta misma transacción.</p>
+<div class="alert defensa"><p class="alert-title">Pregunta probable en la defensa</p><div><strong>«¿Cómo evitan que dos operadores asignen el mismo puesto al mismo tiempo?»</strong> En el paso 5, el repositorio busca el puesto con <code>@Lock(PESSIMISTIC_WRITE)</code>, que genera <code>SELECT … FOR UPDATE</code>. El segundo operador espera hasta que termine la transacción del primero y, para entonces, ese puesto ya tiene una estancia abierta, así que recibe el siguiente libre (módulo 11).</div></div>
+<div class="quiz"><h3 class="no-toc">Comprueba tus conocimientos</h3><details class="q"><summary>¿Por qué el servicio no tiene ninguna referencia a JPA?</summary><div class="a">Porque solo depende de puertos de salida (interfaces). La tecnología de persistencia queda en los adaptadores.</div></details><details class="q"><summary>¿Qué código HTTP recibe el usuario si registra dos veces la misma placa?</summary><div class="a">409 Conflict con el mensaje «La placa ya tiene una estancia activa».</div></details></div>
+
+<div class="complete"><button type="button">Marcar como completado</button><a class="next" href="#m9">Siguiente: El dominio: la estancia y su máquina de estados &#8594;</a></div>
+</section><section class="mod" id="m9">
+<div class="eyebrow">Módulo 9 · Hexagonal · Dominio</div>
+<h2>El dominio: la estancia y su máquina de estados</h2>
+<div class="mmeta"><span>&#9201; 12 min</span><span>Archivos: <code>domain/model/Estancia.java</code> <code>domain/model/EstadoEstancia.java</code> <code>domain/exception/ReglaNegocioException.java</code></span></div>
+
+<div class="objectives"><p class="obj-title">Objetivos de aprendizaje</p><p>Al terminar este módulo podrás:</p><ul><li>Explicar por qué las reglas de estado viven en el dominio.</li><li>Dibujar la máquina de estados de una estancia.</li><li>Relacionar cada excepción de dominio con su código HTTP.</li></ul></div>
+<h3 id="m9-nueva">9.1 La fábrica <code>Estancia.nueva</code></h3>
+<div class="code"><div class="code-head"><span class="lang">Java</span><span class="file">domain/model/Estancia.java</span><button class="copy" type="button">Copiar</button></div><pre><code class="lang-java">// Registrar ingreso: la salida y el total quedan vacios hasta que el vehiculo salga
+public static Estancia nueva(Vehiculo vehiculo, Puesto puesto, Tarifa tarifa, Usuario usuarioEntrada) {
+    return new Estancia(null, vehiculo, puesto, tarifa, usuarioEntrada, null,
+            LocalDateTime.now(), null, null, EstadoEstancia.ACTIVE, null, null);
+}</code></pre></div>
+<p>El servicio no decide la hora de entrada ni el estado inicial: lo decide el dominio. Así ninguna parte del sistema puede crear una estancia «a medias» o con un estado incorrecto.</p>
+<h3 id="m9-estados">9.2 Máquina de estados</h3>
+<figure class="states">
+ <div class="st active"><strong>ACTIVE</strong><span>Vehículo dentro, el cobro corre</span></div>
+ <div class="st-arrow"><span>registrarPago()</span>&#8594;</div>
+ <div class="st pending"><strong>PENDING_EXIT</strong><span>Pagó: cortesía para salir</span></div>
+ <div class="st-arrow"><span>confirmarSalida()</span>&#8594;</div>
+ <div class="st done"><strong>COMPLETED</strong><span>Salió; el puesto queda libre</span></div>
+ <figcaption>Figura 6. Solo existen esas dos transiciones. ACTIVE → COMPLETED directo está prohibido.</figcaption>
+</figure>
+<div class="code"><div class="code-head"><span class="lang">Java</span><span class="file">domain/model/Estancia.java</span><button class="copy" type="button">Copiar</button></div><pre><code class="lang-java">public void registrarPago(BigDecimal total) {
+    if (estado != EstadoEstancia.ACTIVE) {
+        throw new ReglaNegocioException(ReglaNegocioException.INVALID_STAY_TRANSITION,
+                &quot;Solo se puede registrar el pago de una estancia ACTIVE. Estado actual: &quot; + estado);
+    }
+    this.total = total;
+    this.estado = EstadoEstancia.PENDING_EXIT;
+}
+
+public void confirmarSalida(Usuario usuarioSalida) {
+    if (estado != EstadoEstancia.PENDING_EXIT) {
+        throw new ReglaNegocioException(ReglaNegocioException.INVALID_STAY_TRANSITION,
+                &quot;Solo se puede confirmar la salida de una estancia PENDING_EXIT (con pago registrado). Estado actual: &quot; + estado);
+    }
+    this.usuarioSalida = usuarioSalida;
+    this.fechaSalida = LocalDateTime.now();
+    this.estado = EstadoEstancia.COMPLETED;
+}
+
+// ACTIVE y PENDING_EXIT mantienen ocupado el puesto
+public boolean ocupaPuesto() {
+    return estado == EstadoEstancia.ACTIVE || estado == EstadoEstancia.PENDING_EXIT;
+}</code></pre></div>
+<h3 id="m9-exc">9.3 Excepciones del dominio</h3>
+<div class="table-wrap"><table class=""><thead><tr><th>Excepción (domain/exception)</th><th>Significado</th><th>HTTP</th></tr></thead><tbody><tr><td><code>DatoInvalidoException</code></td><td>Dato mal formado o incompleto</td><td><span class='pill o'>400</span></td></tr><tr><td><code>RecursoNoEncontradoException</code></td><td>No existe el registro buscado</td><td><span class='pill o'>404</span></td></tr><tr><td><code>ReglaNegocioException</code></td><td>Se viola una regla del negocio; lleva un <code>codigo</code></td><td><span class='pill r'>409</span></td></tr></tbody></table></div>
+<div class="code"><div class="code-head"><span class="lang">Java</span><span class="file">domain/exception/ReglaNegocioException.java</span><button class="copy" type="button">Copiar</button></div><pre><code class="lang-java">public static final String PLATE_HAS_ACTIVE_STAY      = &quot;PLATE_HAS_ACTIVE_STAY&quot;;
+public static final String NO_SPACE_AVAILABLE         = &quot;NO_SPACE_AVAILABLE&quot;;
+public static final String PAYMENT_ALREADY_REGISTERED = &quot;PAYMENT_ALREADY_REGISTERED&quot;;
+public static final String PAYMENT_AMOUNT_MISMATCH    = &quot;PAYMENT_AMOUNT_MISMATCH&quot;;
+public static final String INVALID_STAY_TRANSITION    = &quot;INVALID_STAY_TRANSITION&quot;;</code></pre></div>
+<div class="alert note"><p class="alert-title">Nota</p><div>El estado <strong>OCUPADO</strong> de un puesto no se guarda: se calcula. Un puesto está ocupado si tiene una estancia ACTIVE o PENDING_EXIT. Por eso, al pasar a COMPLETED, el puesto se libera solo, sin actualizar la tabla de puestos.</div></div>
+<div class="quiz"><h3 class="no-toc">Comprueba tus conocimientos</h3><details class="q"><summary>¿Por qué la validación de la transición está en <code>Estancia</code> y no en el servicio?</summary><div class="a">Porque es una regla propia del objeto: cualquier caso de uso que cambie el estado pasa por estos métodos y no puede saltarse la regla.</div></details><details class="q"><summary>¿El dominio usa anotaciones como <code>@Entity</code>?</summary><div class="a">No. La clase JPA es <code>EstanciaEntity</code>, en infraestructura. El dominio es Java puro.</div></details></div>
+
+<div class="complete"><button type="button">Marcar como completado</button><a class="next" href="#m10">Siguiente: Puerto de salida, adaptador y mapper &#8594;</a></div>
+</section><section class="mod" id="m10">
+<div class="eyebrow">Módulo 10 · Hexagonal · Salida</div>
+<h2>Puerto de salida, adaptador y mapper</h2>
+<div class="mmeta"><span>&#9201; 12 min</span><span>Archivos: <code>application/ports/out/EstanciaOut.java</code> <code>infrastructure/adapters/EstanciaAdapter.java</code> <code>infrastructure/mappers/EstanciaMapper.java</code></span></div>
+
+<div class="objectives"><p class="obj-title">Objetivos de aprendizaje</p><p>Al terminar este módulo podrás:</p><ul><li>Explicar la inversión de dependencias entre servicio y adaptador.</li><li>Describir cómo el mapper convierte dominio ↔ entidad.</li><li>Explicar qué hace <code>getReferenceById</code>.</li></ul></div>
+<h3 id="m10-port">10.1 El puerto de salida</h3>
+<div class="code"><div class="code-head"><span class="lang">Java</span><span class="file">application/ports/out/EstanciaOut.java (fragmento)</span><button class="copy" type="button">Copiar</button></div><pre><code class="lang-java">public interface EstanciaOut {
+    Estancia guardar(Estancia estancia);
+    Optional&lt;Estancia&gt; buscarPorId(Long id);
+    // Busca la estancia ACTIVE o PENDING_EXIT de una placa
+    Optional&lt;Estancia&gt; buscarAbiertaPorPlaca(String placa);
+    // true si el puesto esta ocupado por una estancia ACTIVE o PENDING_EXIT
+    boolean puestoOcupado(Long puestoId);
+    // ...
+}</code></pre></div>
+<p>Lo define la <strong>capa de aplicación</strong> según lo que <em>necesita</em>, y habla en objetos de dominio (<code>Estancia</code>), nunca en entidades JPA.</p>
+<h3 id="m10-adapter">10.2 El adaptador que lo implementa</h3>
+<div class="code"><div class="code-head"><span class="lang">Java</span><span class="file">infrastructure/adapters/EstanciaAdapter.java</span><button class="copy" type="button">Copiar</button></div><pre><code class="lang-java">@Component
+@RequiredArgsConstructor
+@Transactional(readOnly = true)
+public class EstanciaAdapter implements EstanciaOut {
+
+    private final EstanciaRepository estanciaRepository;
+    private final VehiculoRepository vehiculoRepository;
+    private final PuestoRepository puestoRepository;
+    private final TarifaRepository tarifaRepository;
+    private final UsuarioRepository usuarioRepository;
+    private final EstanciaMapper estanciaMapper;
+
+    @Override
+    @Transactional
+    public Estancia guardar(Estancia estancia) {
+        UsuarioEntity usuarioSalida = estancia.getUsuarioSalida() != null
+                ? usuarioRepository.getReferenceById(estancia.getUsuarioSalida().getId())
+                : null;
+
+        EstanciaEntity entity = estanciaMapper.toEntity(
+                estancia,
+                vehiculoRepository.getReferenceById(estancia.getVehiculo().getId()),
+                puestoRepository.getReferenceById(estancia.getPuesto().getId()),
+                tarifaRepository.getReferenceById(estancia.getTarifa().getId()),
+                usuarioRepository.getReferenceById(estancia.getUsuarioEntrada().getId()),
+                usuarioSalida);
+        return estanciaMapper.toDomain(estanciaRepository.saveAndFlush(entity));
+    }
+}</code></pre></div>
+<div class="table-wrap"><table class=""><thead><tr><th>Llamada</th><th>Qué hace</th></tr></thead><tbody><tr><td><code>getReferenceById(id)</code></td><td>Crea una referencia (proxy) a la fila relacionada sin consultarla: basta el id para la llave foránea</td></tr><tr><td><code>estanciaMapper.toEntity(...)</code></td><td>Convierte el dominio <code>Estancia</code> en <code>EstanciaEntity</code> (JPA)</td></tr><tr><td><code>saveAndFlush(entity)</code></td><td>Hace el INSERT/UPDATE y lo envía a la base ya, para obtener el id y detectar errores de integridad dentro de la transacción</td></tr><tr><td><code>estanciaMapper.toDomain(...)</code></td><td>Devuelve al servicio un objeto de dominio, nunca la entidad</td></tr></tbody></table></div>
+<h3 id="m10-mapper">10.3 El mapper</h3>
+<div class="code"><div class="code-head"><span class="lang">Java</span><span class="file">infrastructure/mappers/EstanciaMapper.java (fragmento)</span><button class="copy" type="button">Copiar</button></div><pre><code class="lang-java">public Estancia toDomain(EstanciaEntity entity) {
+    if (entity == null) return null;
+    return new Estancia(
+            entity.getId(),
+            vehiculoMapper.toDomain(entity.getVehiculo()),
+            puestoMapper.toDomain(entity.getPuesto()),
+            tarifaMapper.toDomain(entity.getTarifa()),
+            usuarioMapper.toDomain(entity.getUsuarioEntrada()),
+            usuarioMapper.toDomain(entity.getUsuarioSalida()), // puede ser null
+            entity.getFechaEntrada(),
+            entity.getFechaSalida(),                            // puede ser null
+            entity.getTotal(),                                  // puede ser null
+            entity.getEstado(),
+            entity.getCreado(),
+            entity.getModificado());
+}</code></pre></div>
+<div class="alert defensa"><p class="alert-title">Pregunta probable en la defensa</p><div><strong>«¿Para qué tener entidad y dominio por separado si tienen los mismos campos?»</strong> Porque cambian por razones distintas. La entidad depende de la base de datos (tablas, columnas, relaciones LAZY); el dominio depende del negocio. Separarlos permitió agregar el perfil PostgreSQL sin tocar el dominio ni los servicios.</div></div>
+<div class="quiz"><h3 class="no-toc">Comprueba tus conocimientos</h3><details class="q"><summary>¿Quién conoce a quién: <code>EstanciaService</code> → <code>EstanciaAdapter</code> o al revés?</summary><div class="a">Ninguno conoce directamente al otro. El servicio conoce la interfaz <code>EstanciaOut</code>; el adaptador la implementa. Spring inyecta el adaptador donde se pide el puerto.</div></details><details class="q"><summary>¿Por qué el adaptador tiene <code>@Transactional(readOnly = true)</code> a nivel de clase?</summary><div class="a">Las relaciones son LAZY y <code>open-in-view</code> está desactivado; la transacción permite cargarlas al mapear. <code>guardar</code> la sobrescribe con una transacción de escritura.</div></details></div>
+
+<div class="complete"><button type="button">Marcar como completado</button><a class="next" href="#m11">Siguiente: Persistencia: entidad JPA, repositorio y bloqueo del puesto &#8594;</a></div>
+</section><section class="mod" id="m11">
+<div class="eyebrow">Módulo 11 · Infraestructura · Base de datos</div>
+<h2>Persistencia: entidad JPA, repositorio y bloqueo del puesto</h2>
+<div class="mmeta"><span>&#9201; 12 min</span><span>Archivos: <code>entities/EstanciaEntity.java</code> <code>repositories/EstanciaRepository.java</code> <code>repositories/PuestoRepository.java</code> <code>application-mysql/postgres.yaml</code></span></div>
+
+<div class="objectives"><p class="obj-title">Objetivos de aprendizaje</p><p>Al terminar este módulo podrás:</p><ul><li>Leer una entidad JPA y sus relaciones.</li><li>Explicar las consultas derivadas por nombre de método.</li><li>Explicar el bloqueo pesimista que evita asignar dos veces un puesto.</li></ul></div>
+<h3 id="m11-entity">11.1 La entidad</h3>
+<div class="code"><div class="code-head"><span class="lang">Java</span><span class="file">infrastructure/entities/EstanciaEntity.java (fragmento)</span><button class="copy" type="button">Copiar</button></div><pre><code class="lang-java">@Entity
+@Table(name = &quot;parking_stays&quot;)
+@Getter
+@NoArgsConstructor
+public class EstanciaEntity {
+
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long id;
+
+    @ManyToOne(fetch = FetchType.LAZY, optional = false)
+    @JoinColumn(name = &quot;vehicle_id&quot;, nullable = false)
+    private VehiculoEntity vehiculo;
+
+    @ManyToOne(fetch = FetchType.LAZY, optional = false)
+    @JoinColumn(name = &quot;space_id&quot;, nullable = false)
+    private PuestoEntity puesto;
+
+    @Enumerated(EnumType.STRING)
+    @Column(name = &quot;status&quot;, nullable = false, length = 20)
+    private EstadoEstancia estado;
+    // ... tarifa, usuarios, fechas, total, created_at, updated_at
+}</code></pre></div>
+<h3 id="m11-repo">11.2 Consultas derivadas</h3>
+<div class="code"><div class="code-head"><span class="lang">Java</span><span class="file">infrastructure/repositories/EstanciaRepository.java (fragmento)</span><button class="copy" type="button">Copiar</button></div><pre><code class="lang-java">public interface EstanciaRepository extends JpaRepository&lt;EstanciaEntity, Long&gt; {
+
+    List&lt;EstanciaEntity&gt; findByEstado(EstadoEstancia estado);
+
+    // Estancia abierta de un vehiculo, buscada por placa
+    Optional&lt;EstanciaEntity&gt; findByVehiculoPlacaAndEstadoIn(String placa, Collection&lt;EstadoEstancia&gt; estados);
+
+    boolean existsByPuestoIdAndEstadoIn(Long puestoId, Collection&lt;EstadoEstancia&gt; estados);
+}</code></pre></div>
+<p>Spring Data genera el SQL a partir del nombre del método: <code>findByVehiculoPlacaAndEstadoIn</code> se lee «buscar por <em>vehiculo.placa</em> = ? y <em>estado</em> IN (?)». No hay que escribir la implementación.</p>
+<h3 id="m11-lock">11.3 El bloqueo pesimista</h3>
+<div class="code"><div class="code-head"><span class="lang">Java</span><span class="file">infrastructure/repositories/PuestoRepository.java</span><button class="copy" type="button">Copiar</button></div><pre><code class="lang-java">@Lock(LockModeType.PESSIMISTIC_WRITE)
+@Query(&quot;&quot;&quot;
+        select p from PuestoEntity p
+        where upper(p.tipo) = :tipo
+          and p.estado = :estado
+          and not exists (
+              select e.id from EstanciaEntity e
+              where e.puesto = p and e.estado in :estadosAbiertos)
+        order by p.numero asc
+        &quot;&quot;&quot;)
+List&lt;PuestoEntity&gt; buscarLibresCompatibles(@Param(&quot;tipo&quot;) String tipo,
+                                           @Param(&quot;estado&quot;) String estado,
+                                           @Param(&quot;estadosAbiertos&quot;) Collection&lt;EstadoEstancia&gt; estadosAbiertos,
+                                           Pageable pageable);</code></pre></div>
+<figure class="flow"><p class="flow-title">Figura 7. Dos operadores registran un auto al mismo tiempo</p>
+<div class="seq">
+ <div class="seq-row"><span class="seq-a front">Operador A</span><span class="seq-m">SELECT … FOR UPDATE → obtiene A-001 y lo bloquea</span></div>
+ <div class="seq-row"><span class="seq-a seg">Operador B</span><span class="seq-m">SELECT … FOR UPDATE → <strong>espera</strong> el bloqueo</span></div>
+ <div class="seq-row"><span class="seq-a front">Operador A</span><span class="seq-m">INSERT estancia ACTIVE en A-001 → COMMIT (libera)</span></div>
+ <div class="seq-row"><span class="seq-a seg">Operador B</span><span class="seq-m">la consulta continúa: A-001 ya tiene estancia abierta → obtiene A-002</span></div>
+</div></figure>
+<h3 id="m11-perfiles">11.4 Perfiles MySQL y PostgreSQL</h3>
+<div class="table-wrap"><table class=""><thead><tr><th>Perfil</th><th>Dónde se usa</th><th>Cómo se activa</th></tr></thead><tbody><tr><td><code>mysql</code></td><td>Desarrollo local</td><td>Por defecto (<code>spring.profiles.active: mysql</code>)</td></tr><tr><td><code>postgres</code></td><td>Render</td><td>Variable <code>SPRING_PROFILES_ACTIVE=postgres</code></td></tr></tbody></table></div>
+<p>Con <code>ddl-auto: update</code>, Hibernate crea o actualiza las tablas a partir de las entidades al arrancar. Las credenciales salen de variables de entorno (<code>DB_URL</code>, <code>DB_USERNAME</code>, <code>DB_PASSWORD</code>), nunca del código.</p>
+<div class="quiz"><h3 class="no-toc">Comprueba tus conocimientos</h3><details class="q"><summary>¿Qué significa <code>FetchType.LAZY</code>?</summary><div class="a">La relación no se carga hasta que se usa. Ahorra consultas, pero requiere una transacción abierta al acceder a ella.</div></details><details class="q"><summary>¿Por qué el estado se guarda con <code>EnumType.STRING</code>?</summary><div class="a">Para guardar el texto (<code>ACTIVE</code>) y no la posición del enum; agregar o reordenar valores no corrompe los datos.</div></details></div>
+
+<div class="complete"><button type="button">Marcar como completado</button><a class="next" href="#m12">Siguiente: El viaje de vuelta: de la base de datos a la pantalla &#8594;</a></div>
+</section><section class="mod" id="m12">
+<div class="eyebrow">Módulo 12 · Respuesta</div>
+<h2>El viaje de vuelta: de la base de datos a la pantalla</h2>
+<div class="mmeta"><span>&#9201; 8 min</span><span>Archivos: <code>mappers/IngresoMapper.java</code> <code>dtos/IngresoResponse.java</code> <code>estancia-services.ts</code> <code>ingreso-component.ts</code></span></div>
+
+<div class="objectives"><p class="obj-title">Objetivos de aprendizaje</p><p>Al terminar este módulo podrás:</p><ul><li>Seguir la respuesta desde el servicio hasta la vista.</li><li>Leer el JSON que devuelve el endpoint y cómo lo adapta Angular.</li></ul></div>
+<figure class="flow"><p class="flow-title">Figura 8. Recorrido de la respuesta</p><div class="flow-row"><div class="flow-node out"><span class="flow-num">1</span><span class="flow-layer">Adaptador de salida</span><strong>EstanciaAdapter</strong><span class="flow-det">entity → Estancia</span></div><div class="flow-arrow" aria-hidden="true">&#8594;</div><div class="flow-node app"><span class="flow-num">2</span><span class="flow-layer">Aplicación</span><strong>EstanciaService</strong><span class="flow-det">return estancia</span></div><div class="flow-arrow" aria-hidden="true">&#8594;</div><div class="flow-node in"><span class="flow-num">3</span><span class="flow-layer">Adaptador de entrada</span><strong>IngresoMapper</strong><span class="flow-det">Estancia → IngresoResponse</span></div><div class="flow-arrow" aria-hidden="true">&#8594;</div><div class="flow-node resp"><span class="flow-num">4</span><span class="flow-layer">Respuesta</span><strong>HTTP 201</strong><span class="flow-det">JSON</span></div><div class="flow-arrow" aria-hidden="true">&#8594;</div><div class="flow-node front"><span class="flow-num">5</span><span class="flow-layer">Angular</span><strong>errorInterceptor</strong><span class="flow-det">sin error: pasa</span></div><div class="flow-arrow" aria-hidden="true">&#8594;</div><div class="flow-node front"><span class="flow-num">6</span><span class="flow-layer">Angular</span><strong>map(normalizarIngreso)</strong><span class="flow-det">JSON → EstanciaResponse</span></div><div class="flow-arrow" aria-hidden="true">&#8594;</div><div class="flow-node front"><span class="flow-num">7</span><span class="flow-layer">Angular</span><strong>subscribe next</strong><span class="flow-det">signals → vista</span></div></div></figure>
+<h3 id="m12-mapper">12.1 Del dominio al DTO de salida</h3>
+<div class="code"><div class="code-head"><span class="lang">Java</span><span class="file">infrastructure/mappers/IngresoMapper.java</span><button class="copy" type="button">Copiar</button></div><pre><code class="lang-java">private static final ZoneId ZONA = ZoneId.of(&quot;America/Guayaquil&quot;);
+
+public IngresoResponse toResponse(Estancia estancia) {
+    return new IngresoResponse(
+            estancia.getId(),
+            estancia.getVehiculo().getPlaca(),
+            estancia.getVehiculo().getTipo(),
+            new PuestoResumenResponse(estancia.getPuesto().getId(), estancia.getPuesto().getNumero()),
+            estancia.getFechaEntrada().atZone(ZONA).toOffsetDateTime(),   // fecha con zona horaria
+            estancia.getEstado().name());
+}</code></pre></div>
+<div class="code"><div class="code-head"><span class="lang">JSON</span><span class="file">Respuesta HTTP 201 Created</span><button class="copy" type="button">Copiar</button></div><pre><code class="lang-json">{
+  &quot;stayId&quot;: 42,
+  &quot;plate&quot;: &quot;PBA-1234&quot;,
+  &quot;vehicleType&quot;: &quot;CAR&quot;,
+  &quot;space&quot;: { &quot;id&quot;: 3, &quot;number&quot;: &quot;A-001&quot; },
+  &quot;entryAt&quot;: &quot;2026-12-09T10:00:00-05:00&quot;,
+  &quot;status&quot;: &quot;ACTIVE&quot;
+}</code></pre></div>
+<h3 id="m12-vista">12.2 En Angular</h3>
+<p><code>normalizarIngreso</code> convierte <code>stayId</code> → <code>id</code> y <code>space.number</code> → <code>spotCode</code>. Luego el <code>next</code> del componente actualiza los signals y la vista muestra el aviso verde «Ingreso registrado: PBA-1234» y el puesto asignado.</p>
+<div class="code"><div class="code-head"><span class="lang">HTML</span><span class="file">ingreso-component.html</span><button class="copy" type="button">Copiar</button></div><pre><code class="lang-html">@if (mensaje()) {
+  &lt;div class=&quot;alert-success&quot;&gt;{{ mensaje() }}&lt;/div&gt;
+}</code></pre></div>
+<div class="quiz"><h3 class="no-toc">Comprueba tus conocimientos</h3><details class="q"><summary>¿Por qué la fecha viaja con <code>-05:00</code>?</summary><div class="a">Para que el cliente sepa en qué zona horaria se registró y la muestre correctamente sin ambigüedad.</div></details></div>
+
+<div class="complete"><button type="button">Marcar como completado</button><a class="next" href="#m13">Siguiente: Cuando algo falla: de la excepción al mensaje en pantalla &#8594;</a></div>
+</section><section class="mod" id="m13">
+<div class="eyebrow">Módulo 13 · Transversal</div>
+<h2>Cuando algo falla: de la excepción al mensaje en pantalla</h2>
+<div class="mmeta"><span>&#9201; 12 min</span><span>Archivos: <code>EstanciaExceptionHandler.java</code> <code>GlobalExceptionHandler.java</code> <code>error-interceptor.ts</code></span></div>
+
+<div class="objectives"><p class="obj-title">Objetivos de aprendizaje</p><p>Al terminar este módulo podrás:</p><ul><li>Seguir una excepción de negocio hasta el mensaje que ve el usuario.</li><li>Diferenciar los dos manejadores de excepciones y sus formatos.</li></ul></div>
+<figure class="flow"><p class="flow-title">Figura 9. Recorrido de un error de negocio (placa repetida)</p><div class="flow-row"><div class="flow-node app"><span class="flow-num">1</span><span class="flow-layer">Aplicación</span><strong>EstanciaService</strong><span class="flow-det">throw ReglaNegocioException</span></div><div class="flow-arrow" aria-hidden="true">&#8594;</div><div class="flow-node err"><span class="flow-num">2</span><span class="flow-layer">Error</span><strong>EstanciaExceptionHandler</strong><span class="flow-det">@ExceptionHandler → 409</span></div><div class="flow-arrow" aria-hidden="true">&#8594;</div><div class="flow-node resp"><span class="flow-num">3</span><span class="flow-layer">Respuesta</span><strong>HTTP 409</strong><span class="flow-det">ErrorResponse JSON</span></div><div class="flow-arrow" aria-hidden="true">&#8594;</div><div class="flow-node front"><span class="flow-num">4</span><span class="flow-layer">Angular</span><strong>errorInterceptor</strong><span class="flow-det">new Error(message)</span></div><div class="flow-arrow" aria-hidden="true">&#8594;</div><div class="flow-node front"><span class="flow-num">5</span><span class="flow-layer">Angular</span><strong>subscribe error</strong><span class="flow-det">error.set(message)</span></div><div class="flow-arrow" aria-hidden="true">&#8594;</div><div class="flow-node front"><span class="flow-num">6</span><span class="flow-layer">Angular</span><strong>Vista</strong><span class="flow-det">alerta roja</span></div></div></figure>
+<h3 id="m13-handlers">13.1 Los manejadores</h3>
+<div class="code"><div class="code-head"><span class="lang">Java</span><span class="file">infrastructure/controllers/EstanciaExceptionHandler.java (fragmento)</span><button class="copy" type="button">Copiar</button></div><pre><code class="lang-java">@RestControllerAdvice(assignableTypes = {EstanciaController.class, CotizacionController.class, PagoSalidaController.class})
+@Order(Ordered.HIGHEST_PRECEDENCE)
+public class EstanciaExceptionHandler {
+
+    @ExceptionHandler(ReglaNegocioException.class)
+    public ResponseEntity&lt;ErrorResponse&gt; reglaNegocio(ReglaNegocioException ex, HttpServletRequest request) {
+        return construir(HttpStatus.CONFLICT, ex.getCodigo(), ex.getMessage(), request);
+    }
+
+    @ExceptionHandler(MethodArgumentNotValidException.class)
+    public ResponseEntity&lt;ErrorResponse&gt; validacion(MethodArgumentNotValidException ex, HttpServletRequest request) {
+        String mensaje = ex.getBindingResult().getFieldErrors().stream()
+                .map(error -&gt; error.getDefaultMessage())
+                .findFirst()
+                .orElse(&quot;Datos invalidos&quot;);
+        return construir(HttpStatus.BAD_REQUEST, &quot;VALIDATION_ERROR&quot;, mensaje, request);
+    }
+    // ... DatoInvalido (400), RecursoNoEncontrado (404), DataIntegrityViolation (409)
+}</code></pre></div>
+<div class="table-wrap"><table class=""><thead><tr><th>Manejador</th><th>Aplica a</th><th>Formato de respuesta</th></tr></thead><tbody><tr><td><code>EstanciaExceptionHandler</code></td><td>Estancias, cotización, pago y salida (prioridad máxima)</td><td><code>ErrorResponse { code, message, path, timestamp }</code></td></tr><tr><td><code>GlobalExceptionHandler</code></td><td>El resto: usuarios, puestos, tarifas, historial</td><td><code>ActionResponse { message, result: null }</code></td></tr></tbody></table></div>
+<div class="code"><div class="code-head"><span class="lang">JSON</span><span class="file">Respuesta HTTP 409 Conflict</span><button class="copy" type="button">Copiar</button></div><pre><code class="lang-json">{
+  &quot;code&quot;: &quot;PLATE_HAS_ACTIVE_STAY&quot;,
+  &quot;message&quot;: &quot;La placa ya tiene una estancia activa&quot;,
+  &quot;path&quot;: &quot;/api/v1/stays&quot;,
+  &quot;timestamp&quot;: &quot;2026-12-09T10:05:00-05:00&quot;
+}</code></pre></div>
+<div class="alert important"><p class="alert-title">Importante</p><div>Los dos formatos comparten el campo <code>message</code>. Por eso el frontend puede leer siempre <code>er.error?.message</code> en el <code>errorInterceptor</code> y mostrar el texto exacto del backend, venga del manejador que venga.</div></div>
+<h3 id="m13-tabla">13.2 Tabla de códigos</h3>
+<div class="table-wrap"><table class=""><thead><tr><th>Código</th><th>Cuándo</th><th>Ejemplo</th></tr></thead><tbody><tr><td><span class='pill g'>200</span></td><td>Consulta o acción correcta</td><td>GET /spaces, POST /stays/{id}/exit</td></tr><tr><td><span class='pill g'>201</span></td><td>Se creó un recurso</td><td>POST /stays, POST /stays/{id}/payments</td></tr><tr><td><span class='pill o'>400</span></td><td>Datos inválidos</td><td>Placa con formato incorrecto</td></tr><tr><td><span class='pill r'>401</span></td><td>Sin token o token inválido</td><td>Petición sin <code>Authorization</code></td></tr><tr><td><span class='pill o'>403</span></td><td>Rol sin permiso</td><td>ADMIN hace POST /stays</td></tr><tr><td><span class='pill o'>404</span></td><td>No existe</td><td>GET /stays/9999</td></tr><tr><td><span class='pill r'>409</span></td><td>Regla de negocio violada</td><td>Placa ya dentro, sin puestos, monto distinto</td></tr></tbody></table></div>
+<div class="quiz"><h3 class="no-toc">Comprueba tus conocimientos</h3><details class="q"><summary>¿Por qué una regla de negocio responde 409 y no 400?</summary><div class="a">400 indica que la petición está mal formada. 409 indica que la petición es válida pero entra en conflicto con el estado actual de los datos (la placa ya tiene una estancia).</div></details></div>
+
+<div class="complete"><button type="button">Marcar como completado</button><a class="next" href="#m14">Siguiente: Cobro, pago y salida: el resto del ciclo &#8594;</a></div>
+</section><section class="mod" id="m14">
+<div class="eyebrow">Módulo 14 · Caso de uso completo</div>
+<h2>Cobro, pago y salida: el resto del ciclo</h2>
+<div class="mmeta"><span>&#9201; 18 min</span><span>Archivos: <code>domain/model/Cotizacion.java</code> <code>CotizacionService.java</code> <code>PagoSalidaService.java</code> <code>cobro-component.ts</code></span></div>
+
+<div class="objectives"><p class="obj-title">Objetivos de aprendizaje</p><p>Al terminar este módulo podrás:</p><ul><li>Calcular a mano el cobro de una estancia con las reglas del sistema.</li><li>Explicar por qué el monto lo decide el servidor.</li><li>Seguir el pago (ACTIVE → PENDING_EXIT) y la salida (→ COMPLETED).</li></ul></div>
+<h3 id="m14-reglas">14.1 Reglas de cobro</h3>
+<div class="code"><div class="code-head"><span class="lang">Java</span><span class="file">domain/model/Cotizacion.java</span><button class="copy" type="button">Copiar</button></div><pre><code class="lang-java">public static final String MONEDA = &quot;USD&quot;;
+public static final int MINUTOS_GRATIS = 15;
+public static final BigDecimal TOPE_DIARIO = new BigDecimal(&quot;10.00&quot;);
+
+// 1. Los primeros 15 minutos consecutivos son gratis (una sola vez)
+// 2. El tiempo restante se divide por dias calendario (el dia cambia a medianoche)
+// 3. En cada dia, cualquier fraccion de hora se cobra como hora completa
+// 4. El subtotal de cada dia no supera el tope diario
+// 5. El monto final es la suma de los subtotales diarios</code></pre></div>
+<div class="code"><div class="code-head"><span class="lang">Java</span><span class="file">domain/model/Cotizacion.java · calcular (núcleo)</span><button class="copy" type="button">Copiar</button></div><pre><code class="lang-java">LocalDateTime inicioTramo = entrada.plusMinutes(MINUTOS_GRATIS);
+while (inicioTramo.isBefore(fin)) {
+    LocalDate dia = inicioTramo.toLocalDate();
+    LocalDateTime medianoche = dia.plusDays(1).atStartOfDay();
+    LocalDateTime finTramo = fin.isBefore(medianoche) ? fin : medianoche;
+
+    long minutosFacturables = Duration.between(inicioTramo, finTramo).toMinutes();
+    long horasFacturables = (minutosFacturables + 59) / 60;     // redondeo hacia arriba
+
+    BigDecimal subtotal = tarifaHoraria
+            .multiply(BigDecimal.valueOf(horasFacturables))
+            .min(TOPE_DIARIO)                                    // tope por día
+            .setScale(2, RoundingMode.HALF_UP);
+
+    desglose.add(new CobroDiario(dia, (int) horasFacturables, subtotal));
+    total = total.add(subtotal);
+    inicioTramo = finTramo;
+}</code></pre></div>
+<h3 id="m14-ejemplo">14.2 Ejemplo resuelto</h3>
+<div class="table-wrap"><table class="compact"><thead><tr><th>Dato</th><th>Valor</th></tr></thead><tbody><tr><td>Tarifa del auto</td><td>USD 1,50 por hora</td></tr><tr><td>Entrada / consulta</td><td>10:00 / 12:10 → 130 minutos</td></tr><tr><td>Minutos gratis</td><td>15 → se cobra desde las 10:15</td></tr><tr><td>Minutos facturables</td><td>115 → (115 + 59) / 60 = <strong>2 horas</strong></td></tr><tr><td>Subtotal del día</td><td>2 × 1,50 = 3,00 (menor que el tope de 10,00)</td></tr><tr><td><strong>Total</strong></td><td><strong>USD 3,00</strong></td></tr></tbody></table></div>
+<div class="alert tip"><p class="alert-title">Sugerencia</p><div>Se usa <code>BigDecimal</code> y no <code>double</code> porque el dinero necesita precisión decimal exacta: <code>0.1 + 0.2</code> en <code>double</code> da <code>0.30000000000000004</code>.</div></div>
+<h3 id="m14-pago">14.3 El pago: el servidor decide el monto</h3>
+<div class="code"><div class="code-head"><span class="lang">TypeScript</span><span class="file">cobro-component.ts · antes de pagar, se vuelve a cotizar (resumido)</span><button class="copy" type="button">Copiar</button></div><pre><code class="lang-ts">registrarPago(): void {
+  this.estanciaServices.cotizar(estancia.id).subscribe({
+    next: (nueva) =&gt; {
+      if (nueva.amount !== actual.amount) {
+        this.informarCambio(actual.amount, nueva);   // el monto cambió: avisa y no paga
+        return;
+      }
+      this.enviarPago(estancia.id, nueva);          // POST /stays/{id}/payments
+    }
+  });
+}</code></pre></div>
+<div class="code"><div class="code-head"><span class="lang">Java</span><span class="file">application/services/PagoSalidaService.java · registrarPago</span><button class="copy" type="button">Copiar</button></div><pre><code class="lang-java">if (pagoOut.existePorEstanciaId(estanciaId)) {
+    throw new ReglaNegocioException(ReglaNegocioException.PAYMENT_ALREADY_REGISTERED,
+            &quot;La estancia ya tiene un pago registrado&quot;);
+}
+// El importe lo calcula el servidor; el cliente no puede imponer otro.
+LocalDateTime ahora = LocalDateTime.now();
+Cotizacion cotizacion = cotizacionIn.calcular(estancia, ahora);
+if (monto.compareTo(cotizacion.getMonto()) != 0) {
+    throw new ReglaNegocioException(ReglaNegocioException.PAYMENT_AMOUNT_MISMATCH,
+            &quot;El monto enviado (&quot; + monto + &quot;) no coincide con el cobro actual: USD &quot; + cotizacion.getMonto()
+                    + &quot;. Consulte la cotizacion nuevamente&quot;);
+}
+estancia.registrarPago(cotizacion.getMonto());      // dominio: ACTIVE -&gt; PENDING_EXIT
+Estancia estanciaPagada = estanciaOut.guardar(estancia);
+
+Pago pago = Pago.nuevo(estanciaPagada, cotizacion.getMonto(), metodoPago.name());
+pago.pagar(ahora);                                   // PENDIENTE -&gt; PAGADO con la misma hora
+Pago guardado = pagoOut.guardar(pago);
+// + auditoría PAYMENT_REGISTERED</code></pre></div>
+<div class="alert defensa"><p class="alert-title">Pregunta probable en la defensa</p><div><strong>«¿Qué pasa si alguien manipula el monto en el navegador?»</strong> El servidor recalcula la cotización con la hora actual y compara. Si el monto no coincide, responde 409 <code>PAYMENT_AMOUNT_MISMATCH</code>. El cliente nunca impone el precio.</div></div>
+<h3 id="m14-cortesia">14.4 Cortesía, alertas y salida</h3>
+<p>Después de pagar, la estancia queda en <strong>PENDING_EXIT</strong> y el puesto sigue ocupado durante la cortesía (<code>COURTESY_MINUTES</code>, 15 por defecto). La cotización de una estancia pagada se calcula hasta la hora del pago, así que el monto ya no cambia. Si la cortesía vence sin salida, la estancia aparece en <code>GET /stays/courtesy-expired</code> (pantalla de alertas). El puesto <strong>no</strong> se libera solo: el operador debe confirmar la salida física.</p>
+<div class="code"><div class="code-head"><span class="lang">Java</span><span class="file">application/services/PagoSalidaService.java · confirmarSalida</span><button class="copy" type="button">Copiar</button></div><pre><code class="lang-java">public Estancia confirmarSalida(Long estanciaId, String usernameOperador) {
+    Usuario operador = buscarOperador(usernameOperador);
+    Estancia estancia = buscarEstancia(estanciaId);
+
+    estancia.confirmarSalida(operador);            // dominio: PENDING_EXIT -&gt; COMPLETED
+    Estancia completada = estanciaOut.guardar(estancia);
+    // + auditoría VEHICLE_EXIT
+    return completada;
+}</code></pre></div>
+<div class="table-wrap"><table class=""><thead><tr><th>Endpoint</th><th>Rol</th><th>Efecto</th></tr></thead><tbody><tr><td><code>GET /stays/{id}/quote</code></td><td>ADMIN y OPERATOR</td><td>Calcula el cobro actual sin guardar nada</td></tr><tr><td><code>POST /stays/{id}/payments</code></td><td>OPERATOR</td><td>Registra el pago único; ACTIVE → PENDING_EXIT</td></tr><tr><td><code>GET /stays/courtesy-expired</code></td><td>ADMIN y OPERATOR</td><td>Lista pagos con cortesía vencida</td></tr><tr><td><code>POST /stays/{id}/exit</code></td><td>OPERATOR</td><td>Confirma la salida; PENDING_EXIT → COMPLETED</td></tr></tbody></table></div>
+<div class="quiz"><h3 class="no-toc">Comprueba tus conocimientos</h3><details class="q"><summary>Un auto entra a las 23:30 y sale a las 01:00 del día siguiente con tarifa 1,50. ¿Cuánto paga?</summary><div class="a">Gratis hasta 23:45. Día 1: 23:45–00:00 = 15 min → 1 h = 1,50. Día 2: 00:00–01:00 = 60 min → 1 h = 1,50. Total USD 3,00.</div></details><details class="q"><summary>¿Puede confirmarse la salida de una estancia ACTIVE?</summary><div class="a">No. <code>Estancia.confirmarSalida</code> exige PENDING_EXIT; responde 409 <code>INVALID_STAY_TRANSITION</code>.</div></details></div>
+
+<div class="complete"><button type="button">Marcar como completado</button><a class="next" href="#m15">Siguiente: Repaso final: tabla resumen, pruebas y preguntas de defensa &#8594;</a></div>
+</section><section class="mod" id="m15">
+<div class="eyebrow">Módulo 15 · Repaso</div>
+<h2>Repaso final: tabla resumen, pruebas y preguntas de defensa</h2>
+<div class="mmeta"><span>&#9201; 15 min</span></div>
+
+<div class="objectives"><p class="obj-title">Objetivos de aprendizaje</p><p>Al terminar este módulo podrás:</p><ul><li>Repasar la petición completa en una sola tabla.</li><li>Responder las preguntas más probables de la defensa.</li></ul></div>
+<h3 id="m15-resumen">15.1 La petición completa en una tabla</h3>
+<div class="table-wrap"><table class=""><thead><tr><th>#</th><th>Archivo</th><th>Capa</th><th>Papel en la arquitectura</th></tr></thead><tbody><tr><td>1</td><td><code>ingreso-component.ts</code></td><td>Frontend</td><td>Controlador MVC: valida y se suscribe</td></tr><tr><td>2</td><td><code>estancia-services.ts</code></td><td>Frontend</td><td>Crea el Observable <code>POST /stays</code></td></tr><tr><td>3</td><td><code>jwt-interceptor.ts</code></td><td>Frontend</td><td>Agrega <code>Authorization: Bearer</code></td></tr><tr><td>4</td><td><code>SecurityConfig</code> + <code>JWTFilter</code></td><td>Seguridad</td><td>Autentica el token y autoriza el rol</td></tr><tr><td>5</td><td><code>EstanciaController</code></td><td>Infraestructura</td><td>Adaptador de entrada: HTTP → caso de uso</td></tr><tr><td>6</td><td><code>EstanciaIn</code></td><td>Aplicación</td><td>Puerto de entrada</td></tr><tr><td>7</td><td><code>EstanciaService</code></td><td>Aplicación</td><td>Caso de uso: reglas y transacción</td></tr><tr><td>8</td><td><code>Estancia</code></td><td>Dominio</td><td>Crea la estancia ACTIVE; controla los estados</td></tr><tr><td>9</td><td><code>EstanciaOut</code></td><td>Aplicación</td><td>Puerto de salida</td></tr><tr><td>10</td><td><code>EstanciaAdapter</code> + <code>EstanciaMapper</code></td><td>Infraestructura</td><td>Adaptador de salida: dominio ↔ entidad</td></tr><tr><td>11</td><td><code>EstanciaRepository</code> / <code>PuestoRepository</code></td><td>Infraestructura</td><td>Spring Data JPA y bloqueo del puesto</td></tr><tr><td>12</td><td><code>IngresoMapper</code> → JSON 201</td><td>Infraestructura</td><td>DTO de salida</td></tr><tr><td>13</td><td><code>error-interceptor.ts</code></td><td>Frontend</td><td>Traduce errores; 401 cierra sesión</td></tr></tbody></table></div>
+<h3 id="m15-pruebas">15.2 Pruebas</h3>
+<div class="table-wrap"><table class=""><thead><tr><th>Tipo</th><th>Herramienta</th><th>Qué se verificó</th></tr></thead><tbody><tr><td>Unitarias (74)</td><td>JUnit 5 + Mockito</td><td>Servicios con puertos simulados, cálculo de <code>Cotizacion</code>, reglas de <code>Pago</code>, controlador de estancias</td></tr><tr><td>API</td><td>Colección de Postman</td><td>Endpoints con respuestas y códigos esperados</td></tr><tr><td>Extremo a extremo</td><td>Puppeteer</td><td>Permisos por rol, formularios, errores en pantalla y simulación</td></tr></tbody></table></div>
+<div class="alert tip"><p class="alert-title">Sugerencia</p><div>Gracias a los puertos, las pruebas del servicio no necesitan base de datos: Mockito simula <code>EstanciaOut</code>, <code>PuestoOut</code>, etc. Ese es un beneficio concreto de la arquitectura hexagonal que conviene mencionar.</div></div>
+<h3 id="m15-faq">15.3 Preguntas probables de la defensa</h3>
+<div class="faq">
+<details class="q"><summary>¿Qué ventaja concreta les dio la arquitectura hexagonal?</summary><div class="a">Cambiamos de MySQL a PostgreSQL para Render agregando un perfil de configuración, sin tocar dominio ni servicios; y probamos los servicios con Mockito sin base de datos.</div></details><details class="q"><summary>¿Dónde está la lógica de negocio?</summary><div class="a">En el dominio (estados de <code>Estancia</code>, cálculo de <code>Cotizacion</code>, reglas de <code>Pago</code>) y en los servicios de aplicación, que coordinan las reglas que necesitan datos (placa repetida, puesto libre, tarifa activa).</div></details><details class="q"><summary>¿Dónde se crea el Observable y dónde se suscribe?</summary><div class="a">Se crea en el servicio (<code>httpClient.post(...)</code> + <code>pipe</code>) y se suscribe en el componente, que guarda el resultado en signals.</div></details><details class="q"><summary>¿Qué hace el interceptor?</summary><div class="a"><code>jwtInterceptor</code> agrega el token a cada petición hacia la API (menos el login). <code>errorInterceptor</code> convierte los errores en mensajes y, ante un 401, cierra la sesión y lleva al login.</div></details><details class="q"><summary>¿Qué pasa cuando el token expira?</summary><div class="a">El <code>JWTFilter</code> responde 401 «Token inválido o expirado»; el <code>errorInterceptor</code> hace logout y redirige a /login. Además <code>authGuard</code> revisa la expiración antes de navegar.</div></details><details class="q"><summary>¿Cómo protegen las contraseñas?</summary><div class="a">Se guardan con hash BCrypt (<code>BCryptPasswordEncoder</code>); ningún DTO de respuesta las incluye.</div></details><details class="q"><summary>¿Cómo evitan asignar el mismo puesto dos veces?</summary><div class="a">Bloqueo pesimista (<code>SELECT … FOR UPDATE</code>) dentro de la transacción del ingreso.</div></details><details class="q"><summary>¿Por qué el monto lo calcula el servidor?</summary><div class="a">Para que el cliente no pueda manipular el precio; el servidor recalcula y rechaza montos distintos con 409.</div></details><details class="q"><summary>¿Qué es un DTO y por qué no devuelven la entidad?</summary><div class="a">Es el objeto del contrato HTTP. Evita exponer datos internos, desacopla la API de la base de datos y permite validar con <code>@Valid</code>.</div></details><details class="q"><summary>¿Qué guarda la auditoría?</summary><div class="a">Inicio de sesión exitoso o fallido, cambios de rol o estado de usuarios, pagos y salidas, en la tabla <code>audit_log</code>, que no se puede modificar.</div></details>
+</div>
+<h3 id="m15-glosario">15.4 Glosario rápido</h3>
+<div class="table-wrap"><table class=""><thead><tr><th>Término</th><th>Definición corta</th></tr></thead><tbody><tr><td>Puerto</td><td>Interfaz que define qué ofrece (IN) o qué necesita (OUT) el núcleo</td></tr><tr><td>Adaptador</td><td>Clase que conecta una tecnología con un puerto (controlador REST, adaptador JPA)</td></tr><tr><td>DTO</td><td>Objeto de transferencia para el contrato HTTP</td></tr><tr><td>Mapper</td><td>Convierte entre dominio, entidad y DTO</td></tr><tr><td>Observable</td><td>Flujo asíncrono de RxJS; las peticiones HTTP se ejecutan al suscribirse</td></tr><tr><td>Signal</td><td>Estado reactivo de Angular; la vista se actualiza al cambiar su valor</td></tr><tr><td>JWT</td><td>Token firmado con el usuario, el rol y la expiración</td></tr><tr><td>Stateless</td><td>El servidor no guarda sesión; cada petición se autentica con su token</td></tr></tbody></table></div>
+
+<div class="complete"><button type="button">Marcar como completado</button><a class="next" href="#top">Volver al inicio &#8593;</a></div>
+</section>
+</main>
+<aside class="rail"><h2>En este módulo</h2><ul></ul><p class="print"><a href="#" onclick="window.print();return false;">Imprimir o guardar como PDF</a></p></aside>
+</div>
+<script>
+(function(){
+  const KW = {
+    java: "public private protected static final class interface record enum extends implements return new if else throw throws try catch for while void boolean long int null true false this import package",
+    ts: "export const let var function return new if else import from class private readonly async await true false null undefined this as interface type",
+  };
+  function esc(s){return s.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");}
+  function hl(src, lang){
+    if (lang === "json") return esc(src).replace(/(&quot;|")([^"]*)"(\s*:)?/g,(m,q,b,c)=>c?'<span class="t">"'+b+'"</span>'+c:'<span class="s">"'+b+'"</span>').replace(/\b(-?\d+(\.\d+)?)\b/g,'<span class="n">$1</span>');
+    if (lang === "yaml") return src.split("\n").map(l=>{const e=esc(l);if(/^\s*#/.test(l))return '<span class="c">'+e+'</span>';return e.replace(/^(\s*)([\w.-]+):/,'$1<span class="t">$2</span>:');}).join("\n");
+    if (lang === "http") return esc(src).replace(/^(POST|GET|PUT|PATCH|DELETE)\b/m,'<span class="k">$1</span>').replace(/^([\w-]+):/gm,'<span class="t">$1</span>:');
+    if (lang === "html") return esc(src).replace(/(&lt;\/?)([\w-]+)/g,'$1<span class="k">$2</span>').replace(/("[^"]*")/g,'<span class="s">$1</span>').replace(/(@if|@for)/g,'<span class="a">$1</span>');
+    const kws = new Set((KW[lang]||"").split(" "));
+    const re = /(\/\/[^\n]*|\/\*[\s\S]*?\*\/)|("""[\s\S]*?"""|"(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*'|`(?:\\.|[^`\\])*`)|(@\w+)|(\b\d+(?:\.\d+)?\b)|(\b[A-Za-z_]\w*\b)/g;
+    let out="", last=0, m;
+    while((m=re.exec(src))){
+      out += esc(src.slice(last,m.index));
+      const t=esc(m[0]);
+      if(m[1]) out+='<span class="c">'+t+'</span>';
+      else if(m[2]) out+='<span class="s">'+t+'</span>';
+      else if(m[3]) out+='<span class="a">'+t+'</span>';
+      else if(m[4]) out+='<span class="n">'+t+'</span>';
+      else if(kws.has(m[0])) out+='<span class="k">'+t+'</span>';
+      else if(/^[A-Z]/.test(m[0])) out+='<span class="t">'+t+'</span>';
+      else out+=t;
+      last=re.lastIndex;
+    }
+    return out+esc(src.slice(last));
+  }
+  document.querySelectorAll("pre code").forEach(c=>{const lang=(c.className.match(/lang-(\w+)/)||[])[1];c.innerHTML=hl(c.textContent,lang);});
+  document.querySelectorAll(".copy").forEach(b=>b.addEventListener("click",()=>{
+    const t=b.closest(".code").querySelector("code").innerText;
+    navigator.clipboard.writeText(t).then(()=>{b.textContent="Copiado";setTimeout(()=>b.textContent="Copiar",1500);});
+  }));
+  // Progreso
+  const KEY="guia-parqueadero-progreso";
+  const done=new Set(JSON.parse(localStorage.getItem(KEY)||"[]"));
+  const mods=[...document.querySelectorAll("section.mod")];
+  function pintar(){
+    mods.forEach(s=>{
+      const id=s.id, b=s.querySelector(".complete button"), a=document.querySelector('.toc a[href="#'+id+'"]');
+      const ok=done.has(id);
+      if(b){b.classList.toggle("done",ok);b.textContent=ok?"Completado ✓":"Marcar como completado";}
+      if(a) a.classList.toggle("done",ok);
+    });
+    const pct=Math.round(done.size*100/mods.length);
+    document.querySelector(".bar i").style.width=pct+"%";
+    document.querySelector(".pct").textContent=done.size+" de "+mods.length+" módulos ("+pct+"%)";
+  }
+  mods.forEach(s=>{const b=s.querySelector(".complete button");if(b)b.addEventListener("click",()=>{done.has(s.id)?done.delete(s.id):done.add(s.id);localStorage.setItem(KEY,JSON.stringify([...done]));pintar();});});
+  pintar();
+  // Índice del módulo actual y resaltado
+  const tocLinks=[...document.querySelectorAll(".toc a")];
+  const rail=document.querySelector(".rail ul");
+  let actual=null;
+  function railDe(sec){
+    rail.innerHTML="";
+    sec.querySelectorAll("h3[id]").forEach(h=>{const li=document.createElement("li");li.innerHTML='<a href="#'+h.id+'">'+h.textContent+'</a>';rail.appendChild(li);});
+    document.querySelector(".rail h2").textContent=sec.querySelector("h2").textContent.length>40?"En este módulo":sec.querySelector("h2").textContent;
+  }
+  function onScroll(){
+    const y=window.scrollY+90;
+    let sec=mods[0];
+    for(const s of mods){if(s.offsetTop<=y) sec=s;}
+    if(sec!==actual){actual=sec;tocLinks.forEach(a=>a.classList.toggle("on",a.getAttribute("href")==="#"+sec.id));railDe(sec);}
+    const hs=[...sec.querySelectorAll("h3[id]")];let h=null;for(const x of hs){if(x.offsetTop<=y)h=x;}
+    rail.querySelectorAll("a").forEach(a=>a.classList.toggle("on",h&&a.getAttribute("href")==="#"+h.id));
+  }
+  window.addEventListener("scroll",onScroll,{passive:true});onScroll();
+  // Búsqueda en el índice
+  const q=document.getElementById("buscar");
+  q.addEventListener("input",()=>{
+    const v=q.value.trim().toLowerCase();let vis=0;
+    tocLinks.forEach(a=>{const sec=document.getElementById(a.getAttribute("href").slice(1));const ok=!v||sec.textContent.toLowerCase().includes(v);a.parentElement.classList.toggle("hidden",!ok);if(ok)vis++;});
+    document.querySelector(".empty").style.display=vis?"none":"block";
+  });
+})();
+</script>
+</body>
+</html>
